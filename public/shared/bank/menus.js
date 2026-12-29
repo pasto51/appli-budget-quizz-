@@ -1,231 +1,490 @@
-// Les Menus : un thème, trois questions. Les 8 premiers viennent du cahier des charges.
+// Les Menus : un thème, 3 ou 4 questions. Format [thème, [[question, réponse, [variantes]?], …]].
+// Questions adaptées en français à partir d’Open Trivia DB (https://opentdb.com),
+// licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+// Traduites, triées et vérifiées (véracité, logique, ambiguïté) en décembre 2026.
+// Les premières entrées viennent du cahier des charges du jeu.
 
 export default [
-  ['Cinéma et séries', [
-    ['Quel acteur et réalisateur est à l’origine du Burger Quiz ?', 'Alain Chabat'],
-    ['Dans quelle saga entend-on « Je suis ton père » ?', 'Star Wars'],
-    ['Quel film d’animation raconte l’histoire d’un petit robot qui nettoie une Terre abandonnée ?', 'WALL-E'],
+  ["Cinéma et séries", [
+    ["Quel acteur et réalisateur est à l’origine du Burger Quiz ?", "Alain Chabat"],
+    ["Dans quelle saga entend-on « Je suis ton père » ?", "Star Wars"],
+    ["Quel film d’animation raconte l’histoire d’un petit robot qui nettoie une Terre abandonnée ?", "WALL-E"],
   ]],
-  ['Années 90 et 2000', [
-    ['Comment s’appelait l’animal virtuel qu’il fallait nourrir sur un petit boîtier à pile ?', 'Le Tamagotchi'],
-    ['Quel groupe féminin britannique a chanté « Wannabe » ?', 'Les Spice Girls'],
-    ['En quelle année les pièces et billets en euros sont-ils arrivés en France ?', '2002'],
+  ["Années 90 et 2000", [
+    ["Comment s’appelait l’animal virtuel qu’il fallait nourrir sur un petit boîtier à pile ?", "Le Tamagotchi"],
+    ["Quel groupe féminin britannique a chanté « Wannabe » ?", "Les Spice Girls"],
+    ["En quelle année les pièces et billets en euros sont-ils arrivés en France ?", "2002"],
   ]],
-  ['Géographie et voyages', [
-    ['Quel est le plus petit pays du monde ?', 'Le Vatican'],
-    ['Quelle est la capitale de l’Australie ?', 'Canberra'],
-    ['Sur quel continent se trouve le désert du Sahara ?', 'En Afrique'],
+  ["Géographie et voyages", [
+    ["Quel est le plus petit pays du monde ?", "Le Vatican"],
+    ["Quelle est la capitale de l’Australie ?", "Canberra"],
+    ["Sur quel continent se trouve le désert du Sahara ?", "En Afrique"],
   ]],
-  ['Cuisine', [
-    ['Quel est l’ingrédient principal du guacamole ?', 'L’avocat'],
-    ['De quel pays viennent les sushis ?', 'Du Japon'],
-    ['Avec quoi prépare-t-on le houmous ?', 'Des pois chiches'],
+  ["Cuisine", [
+    ["Quel est l’ingrédient principal du guacamole ?", "L’avocat"],
+    ["De quel pays viennent les sushis ?", "Du Japon"],
+    ["Avec quoi prépare-t-on le houmous ?", "Des pois chiches"],
   ]],
-  ['Sport', [
-    ['Combien de joueurs une équipe de basket a-t-elle sur le terrain ?', 'Cinq'],
-    ['Dans quel sport utilise-t-on un volant ?', 'Le badminton'],
-    ['Quelle ville a accueilli les Jeux olympiques d’été en 2024 ?', 'Paris'],
+  ["Sport", [
+    ["Combien de joueurs une équipe de basket a-t-elle sur le terrain ?", "Cinq"],
+    ["Dans quel sport utilise-t-on un volant ?", "Le badminton"],
+    ["Quelle ville a accueilli les Jeux olympiques d’été en 2024 ?", "Paris"],
   ]],
-  ['Musique', [
-    ['Combien de cordes a une guitare classique ?', 'Six'],
-    ['De quel instrument jouait Louis Armstrong ?', 'De la trompette'],
-    ['Quel groupe de Liverpool a chanté « Hey Jude » ?', 'Les Beatles'],
+  ["Musique", [
+    ["Combien de cordes a une guitare classique ?", "Six"],
+    ["De quel instrument jouait Louis Armstrong ?", "De la trompette"],
+    ["Quel groupe de Liverpool a chanté « Hey Jude » ?", "Les Beatles"],
   ]],
-  ['Animaux', [
-    ['Quel est le plus grand animal terrestre ?', 'L’éléphant d’Afrique'],
-    ['Comment s’appelle le petit de la vache ?', 'Le veau'],
-    ['Quel est l’animal terrestre le plus rapide ?', 'Le guépard'],
+  ["Camping-car et road trip", [
+    ["Quel est le numéro d’urgence valable dans toute l’Europe ?", "Le 112"],
+    ["Dans un camping-car, que désigne le mot « cassette » ?", "Les toilettes : la cassette WC"],
+    ["Quelle est la vitesse maximale sur autoroute en France par temps sec ?", "130 km/h"],
   ]],
-  ['Camping-car et road trip', [
-    ['Quel est le numéro d’urgence valable dans toute l’Europe ?', 'Le 112'],
-    ['Dans un camping-car, que désigne le mot « cassette » ?', 'Les toilettes : la cassette WC'],
-    ['Quelle est la vitesse maximale sur autoroute en France par temps sec ?', '130 km/h'],
+  ["Cinéma", [
+    ["Dans quel film Al Pacino lance-t-il « Say hello to my little friend! » ?", "Scarface"],
+    ["Comment s’appelle le héros de « Retour vers le futur », joué par Michael J. Fox ?", "Marty McFly", ["Marty"]],
+    ["Dans quel film avec Bruce Willis un petit garçon dit-il « Je vois des gens qui sont morts » ?", "Sixième Sens", ["The Sixth Sense"]],
+    ["Dans quel film muet allemand de 1922 Max Schreck incarne-t-il un vampire ?", "Nosferatu", ["Nosferatu le vampire"]],
   ]],
-
-  // --- ajouts ---
-  ['Bandes dessinées', [
-    ['Quel est le meilleur ami d’Astérix ?', 'Obélix'],
-    ['Comment s’appelle le capitaine ami de Tintin ?', 'Le capitaine Haddock'],
-    ['Quel cow-boy « tire plus vite que son ombre » ?', 'Lucky Luke'],
+  ["Géographie", [
+    ["Quel canal relie la mer Méditerranée à la mer Rouge ?", "Le canal de Suez", ["Suez"]],
+    ["Dans quel pays se trouve le village au nom imprononçable de 58 lettres, Llanfairpwllgwyngyll… ?", "Le pays de Galles", ["Galles"]],
+    ["Sur quel continent se trouve le Lesotho ?", "L’Afrique"],
+    ["Dans quel pays se trouvent les mystérieuses lignes de Nazca ?", "Le Pérou"],
   ]],
-  ['Sciences', [
-    ['À quelle température l’eau bout-elle au niveau de la mer ?', '100 °C'],
-    ['Quelle planète est surnommée la planète rouge ?', 'Mars'],
-    ['Combien d’os compte le corps humain adulte, environ ?', '206'],
+  ["Capitales", [
+    ["Quelle est la capitale de l’Espagne ?", "Madrid"],
+    ["Quelle est la capitale des États-Unis ?", "Washington", ["Washington D.C."]],
+    ["Quelle est la capitale de la Corée du Sud ?", "Séoul"],
+    ["Quelle est la capitale du Danemark ?", "Copenhague"],
   ]],
-  ['Dessins animés', [
-    ['Comment s’appelle le chat qui court après Jerry ?', 'Tom'],
-    ['Quelle éponge vit dans un ananas sous la mer ?', 'Bob l’éponge'],
-    ['Quel chien peureux résout des mystères avec Sammy et sa bande ?', 'Scooby-Doo'],
+  ["Mythologie grecque", [
+    ["Selon la légende, quel animal en bois géant les Grecs ont-ils construit pour entrer dans Troie ?", "Un cheval", ["cheval de Troie"]],
+    ["Quel dieu grec personnifie le Soleil ?", "Hélios"],
+    ["Quel dieu grec règne sur la musique, la poésie, la lumière et les oracles ?", "Apollon", ["Apollo"]],
+    ["Qui est le roi des dieux dans la mythologie grecque ?", "Zeus"],
   ]],
-  ['Disney', [
-    ['Comment s’appelle le petit éléphant aux grandes oreilles qui vole ?', 'Dumbo'],
-    ['Dans quel film de Disney trouve-t-on Timon et Pumbaa ?', 'Le Roi Lion'],
-    ['Comment s’appelle le grillon qui sert de conscience à Pinocchio ?', 'Jiminy Cricket'],
+  ["Rock", [
+    ["Qui est le chanteur du groupe Coldplay ?", "Chris Martin"],
+    ["De quel pays vient le groupe Rammstein ?", "L’Allemagne"],
+    ["Quel groupe réunissait Sting, Stewart Copeland et Andy Summers ?", "The Police", ["Police"]],
+    ["Quel album de Nirvana montre un bébé nu nageant vers un billet de dollar ?", "Nevermind"],
   ]],
-  ['Mer et océans', [
-    ['Quel est l’océan le plus froid de la planète ?', 'L’océan Austral (ou Antarctique)'],
-    ['Comment appelle-t-on la montée et la descente de la mer deux fois par jour ?', 'La marée'],
-    ['Quel animal marin a cinq bras et peut en faire repousser ?', 'L’étoile de mer'],
+  ["Littérature", [
+    ["Quelle épopée mésopotamienne est souvent considérée comme la plus ancienne œuvre littéraire connue ?", "L’Épopée de Gilgamesh", ["Gilgamesh"]],
+    ["Quel célèbre roman a pour sous-titre « ou le Prométhée moderne » ?", "Frankenstein"],
+    ["Quelle romancière anglaise a écrit « Frankenstein » ?", "Mary Shelley"],
+    ["Qui a écrit le roman « Sa Majesté des mouches » ?", "William Golding", ["Golding"]],
   ]],
-  ['Espace', [
-    ['Quelle est la planète la plus éloignée du Soleil ?', 'Neptune'],
-    ['Comment s’appelle la galaxie dans laquelle se trouve la Terre ?', 'La Voie lactée'],
-    ['Quel astronaute français a vécu dans la Station spatiale internationale en 2016-2017 et en 2021 ?', 'Thomas Pesquet'],
+  ["Corps humain", [
+    ["Le facteur rhésus des groupes sanguins doit son nom à quel animal ?", "Le singe rhésus", ["Macaque rhésus", "Un singe", "Le macaque"]],
+    ["Quel est le plus grand organe du corps humain ?", "La peau"],
+    ["Quelles cellules du sang forment un bouchon pour arrêter un saignement ?", "Les plaquettes", ["Plaquettes sanguines", "Thrombocytes"]],
+    ["Quel organe produit la bile ?", "Le foie"],
   ]],
-  ['Histoire de France', [
-    ['Quel roi a été surnommé « le Bon roi » et aurait voulu une poule au pot le dimanche ?', 'Henri IV'],
-    ['En quelle année a eu lieu la bataille de Marignan ?', '1515'],
-    ['Quel château est la résidence principale de Louis XIV à partir de 1682 ?', 'Le château de Versailles'],
+  ["Football", [
+    ["Quel club a remporté la Ligue des champions en 2016 ?", "Le Real Madrid", ["Real"]],
+    ["Quel club a créé la sensation en remportant le championnat d’Angleterre 2015-2016 ?", "Leicester City", ["Leicester"]],
+    ["Comment s’appelle le stade de Manchester United ?", "Old Trafford"],
+    ["Avec quel club Steven Gerrard a-t-il remporté la Ligue des champions ?", "Liverpool", ["Liverpool FC"]],
   ]],
-  ['Antiquité', [
-    ['Quel volcan a enseveli Pompéi en 79 ?', 'Le Vésuve'],
-    ['Quel héros grec a imaginé le cheval de Troie ?', 'Ulysse'],
-    ['Dans la mythologie grecque, qui est le roi des dieux ?', 'Zeus'],
+  ["Animaux", [
+    ["Quel est l’animal terrestre le plus rapide du monde ?", "Le guépard"],
+    ["Le triton, ce petit animal à queue qui vit dans les mares, appartient à quelle classe d’animaux ?", "Les amphibiens", ["batraciens"]],
+    ["Quel félin est l’animal national de l’Inde ?", "Le tigre", ["tigre du Bengale"]],
+    ["Comment s’appelle l’abri souterrain creusé par le lapin de garenne ?", "Un terrier"],
   ]],
-  ['Mythologie', [
-    ['Quel monstre au corps d’homme et à tête de taureau vit dans le labyrinthe ?', 'Le Minotaure'],
-    ['Quelle Gorgone change en pierre ceux qui la regardent ?', 'Méduse'],
-    ['Quel héros grec a dû accomplir douze travaux ?', 'Héraclès (Hercule)'],
+  ["Mathématiques", [
+    ["Comment appelle-t-on le périmètre d’un cercle ?", "La circonférence"],
+    ["Tous les combien d’années la médaille Fields, la plus prestigieuse récompense en mathématiques, est-elle décernée ?", "4 ans", ["quatre", "4"]],
+    ["Comment appelle-t-on un angle compris entre 90° et 180° ?", "Un angle obtus", ["Obtus"]],
+    ["Combien de côtés possède un heptagone ?", "7", ["Sept"]],
   ]],
-  ['Littérature', [
-    ['Quel personnage de Jules Verne fait le tour du monde en 80 jours ?', 'Phileas Fogg'],
-    ['Qui a écrit « Les Fleurs du mal » ?', 'Charles Baudelaire'],
-    ['Quel détective belge a été inventé par Agatha Christie ?', 'Hercule Poirot'],
+  ["Langues", [
+    ["Quelle est la langue officielle de Cuba ?", "L’espagnol"],
+    ["Comment dit-on « au revoir » en espagnol ?", "Adiós", ["Hasta luego"]],
+    ["Quelle est la langue officielle du Brésil ?", "Le portugais"],
+    ["Combien de lettres compte l’alphabet latin utilisé en français et en anglais ?", "26", ["Vingt-six"]],
   ]],
-  ['Peinture', [
-    ['Quel peintre a peint « La Nuit étoilée » ?', 'Vincent van Gogh'],
-    ['Quel mouvement de peinture tire son nom d’un tableau de Monet, « Impression, soleil levant » ?', 'L’impressionnisme'],
-    ['Quel peintre espagnol est célèbre pour ses montres molles ?', 'Salvador Dalí'],
+  ["Chimie", [
+    ["Quel élément chimique a pour symbole Kr ?", "Le krypton"],
+    ["Quel élément chimique a pour symbole Na ?", "Sodium"],
+    ["Quel est le symbole chimique du mercure ?", "Hg"],
+    ["Quel élément chimique a pour symbole Fe ?", "Le fer"],
   ]],
-  ['Chanson française', [
-    ['Quel chanteur a chanté « La Bohème » ?', 'Charles Aznavour'],
-    ['Quelle chanteuse a chanté « Non, je ne regrette rien » ?', 'Édith Piaf'],
-    ['Quel chanteur a chanté « Allumer le feu » ?', 'Johnny Hallyday'],
+  ["Astronomie", [
+    ["Quelle est la planète la plus proche du Soleil ?", "Mercure"],
+    ["Quelle planète du système solaire ne porte pas le nom d’un dieu grec ou romain ?", "La Terre"],
+    ["En quelle année la comète de Halley est-elle passée pour la dernière fois près de la Terre ?", "1986"],
+    ["Combien de planètes compte notre système solaire ?", "8", ["huit"]],
   ]],
-  ['Pop internationale', [
-    ['Quelle chanteuse a sorti l’album « 1989 » ?', 'Taylor Swift'],
-    ['Quel groupe britannique a chanté « Bohemian Rhapsody » ?', 'Queen'],
-    ['Quelle chanteuse a chanté « Rolling in the Deep » ?', 'Adele'],
+  ["Sciences", [
+    ["Combien de couleurs compte traditionnellement un arc-en-ciel ?", "7", ["sept"]],
+    ["Qui a découvert la pénicilline ?", "Alexander Fleming", ["Fleming"]],
+    ["Combien de fois Albert Einstein s’est-il marié ?", "Deux fois", ["2", "deux"]],
+    ["Quelle est l’unité de température du Système international ?", "Le kelvin"],
   ]],
-  ['Jeux vidéo', [
-    ['Dans quel jeu construit-on avec des blocs dans un monde cubique ?', 'Minecraft'],
-    ['Comment s’appelle la princesse que Link doit souvent sauver ?', 'Zelda'],
-    ['Quel petit personnage jaune mange des pastilles dans un labyrinthe ?', 'Pac-Man'],
+  ["Peinture", [
+    ["Qui a peint le plafond de la chapelle Sixtine ?", "Michel-Ange"],
+    ["Qui a peint « La Persistance de la mémoire », le tableau aux célèbres montres molles ?", "Salvador Dalí", ["Dali"]],
+    ["Qui a peint la célèbre fresque de « La Cène » à Milan ?", "Léonard de Vinci"],
+    ["Qui a peint « La Nuit étoilée » ?", "Vincent van Gogh", ["Van Gogh"]],
   ]],
-  ['Jeux de société', [
-    ['Dans quel jeu dit-on « Échec et mat » ?', 'Les échecs'],
-    ['Quel jeu de lettres se joue sur un plateau de 15 cases sur 15 ?', 'Le Scrabble'],
-    ['Dans quel jeu de cartes crie-t-on « Uno ! » quand il ne reste qu’une carte ?', 'Le Uno'],
+  ["Conquête spatiale", [
+    ["Neil Armstrong et Buzz Aldrin ont marché sur la Lune en 1969. Comment s’appelait le troisième astronaute d’Apollo 11, resté en orbite ?", "Michael Collins", ["Collins"]],
+    ["Dans quel pays se trouve le cosmodrome de Baïkonour ?", "Kazakhstan"],
+    ["Quel est le premier sport à avoir été pratiqué sur la Lune ?", "Le golf"],
+    ["Combien de missions Apollo ont déposé des astronautes sur la Lune ?", "6", ["six"]],
   ]],
-  ['Football', [
-    ['Quel joueur français a marqué deux buts de la tête en finale de la Coupe du monde 1998 ?', 'Zinédine Zidane'],
-    ['En quelle année la France a-t-elle gagné sa deuxième Coupe du monde ?', '2018'],
-    ['Combien de joueurs tirent les tirs au but dans une première série ?', 'Cinq par équipe'],
+  ["Automobile", [
+    ["Sur une voiture à boîte manuelle, comment s’appelle la pédale de gauche ?", "L’embrayage", ["Pédale d’embrayage"]],
+    ["De quel pays le constructeur automobile Hyundai est-il originaire ?", "Corée du Sud", ["Corée"]],
+    ["Quel animal figure au centre du logo de Porsche ?", "Un cheval", ["Étalon"]],
+    ["Quel animal figure sur le logo de Lamborghini ?", "Un taureau"],
   ]],
-  ['Jeux olympiques', [
-    ['Dans quelle ville ont eu lieu les premiers Jeux olympiques modernes en 1896 ?', 'Athènes'],
-    ['Quel nageur américain détient le record de médailles d’or olympiques ?', 'Michael Phelps'],
-    ['Quelle station française a accueilli les JO d’hiver en 1992 ?', 'Albertville'],
+  ["Pays du monde", [
+    ["De quel pays viennent les sushis et le karaoké ?", "Japon"],
+    ["Quel est le plus grand pays du monde à n’avoir qu’un seul fuseau horaire ?", "Chine"],
+    ["Hors du Japon, quel pays compte la plus grande communauté d’origine japonaise ?", "Brésil"],
+    ["Le Vatican est entièrement enclavé dans quel pays ?", "Italie"],
   ]],
-  ['Tour de France', [
-    ['Sur quelle avenue se termine traditionnellement le Tour de France ?', 'Les Champs-Élysées'],
-    ['Quel maillot porte le meilleur grimpeur ?', 'Le maillot à pois (blanc à pois rouges)'],
-    ['Quelle couleur de maillot récompense le meilleur sprinteur ?', 'Vert'],
+  ["Seconde Guerre mondiale", [
+    ["Que signifie en français le titre « Mein Kampf » ?", "Mon combat"],
+    ["Quel maréchal allemand était surnommé « le Renard du désert » ?", "Erwin Rommel", ["Rommel"]],
+    ["En 1945, après Hiroshima, quelle autre ville japonaise a été frappée par une bombe atomique ?", "Nagasaki"],
+    ["En quelle année s’est terminée la Seconde Guerre mondiale ?", "1945"],
   ]],
-  ['Fromages', [
-    ['Quel fromage bleu est affiné dans des caves de l’Aveyron ?', 'Le roquefort'],
-    ['Quel fromage suisse est connu pour ses trous ?', 'L’emmental'],
-    ['Quel fromage savoyard fond dans la tartiflette ?', 'Le reblochon'],
+  ["États-Unis", [
+    ["Dans le sigle FBI, que signifie le F ?", "Federal (fédéral)", ["Fédéral", "Federal"]],
+    ["Quel président américain figure sur le billet d’un dollar ?", "George Washington", ["Washington"]],
+    ["Dans quel État américain se trouve la mystérieuse Zone 51 ?", "Nevada"],
+    ["Quel État américain est surnommé le « Golden State » ?", "Californie"],
   ]],
-  ['Desserts', [
-    ['Quel gâteau italien au café et au mascarpone signifie « remonte-moi » ?', 'Le tiramisu'],
-    ['Quelle tarte aux pommes caramélisées se cuit à l’envers ?', 'La tarte Tatin'],
-    ['Quelle pâtisserie en forme de couronne porte le nom d’une course cycliste ?', 'Le Paris-Brest'],
+  ["Gastronomie", [
+    ["Le fugu, mets japonais potentiellement mortel, est préparé à partir de quel poisson ?", "Le poisson-globe", ["tétrodon", "poisson-ballon"]],
+    ["De quel pays est originaire le fromage gouda ?", "Les Pays-Bas", ["Hollande"]],
+    ["Avec quel fruit à coque fabrique-t-on le massepain ?", "L’amande", ["amandes"]],
+    ["Combien d’étoiles au maximum un restaurant peut-il obtenir au Guide Michelin ?", "3", ["trois"]],
   ]],
-  ['Boissons', [
-    ['Quel pays est le premier producteur de café au monde ?', 'Le Brésil'],
-    ['Avec quelle plante fait-on le thé ?', 'Le théier (Camellia sinensis)'],
-    ['Quelle boisson pétillante est produite dans une région de l’est de la France ?', 'Le champagne'],
+  ["Instruments", [
+    ["Les quatre cordes du violon sont sol, ré, la et… ?", "Mi", ["La corde de mi"]],
+    ["À quelle famille d’instruments appartient le tuba ?", "Les cuivres"],
+    ["À quelle famille d’instruments appartient la mandoline ?", "Les cordes", ["Instrument à cordes", "Cordes pincées"]],
+    ["Quel est l’instrument le plus grave de la famille des cuivres dans un orchestre ?", "Le tuba"],
   ]],
-  ['Fruits et légumes', [
-    ['Quel fruit a la peau couverte de petits picots et une couronne de feuilles ?', 'L’ananas'],
-    ['Quel légume orange est réputé aimé des lapins ?', 'La carotte'],
-    ['Quel fruit à noyau sert à faire le kirsch ?', 'La cerise'],
+  ["Villes du monde", [
+    ["Dans quelle ville américaine se dresse la tour Space Needle ?", "Seattle"],
+    ["Quel est le nom polonais de la ville que les Allemands appelaient Dantzig ?", "Gdańsk"],
+    ["Dans quelle ville se trouvent la place d’Espagne et son célèbre escalier de la Trinité-des-Monts ?", "Rome"],
+    ["Quelle est la plus grande ville du Canada ?", "Toronto"],
   ]],
-  ['Corps humain', [
-    ['Combien de poumons a l’être humain ?', 'Deux'],
-    ['Comment s’appelle l’os de la cuisse ?', 'Le fémur'],
-    ['Quel organe filtre le sang pour produire l’urine ?', 'Les reins'],
+  ["Guerre froide", [
+    ["En quelle année l’Union soviétique s’est-elle effondrée ?", "1991"],
+    ["En quelle année a commencé la guerre de Corée ?", "1950"],
+    ["En quelle année s’est terminée la guerre du Vietnam ?", "1975"],
+    ["En quelle année le mur de Berlin est-il tombé ?", "1989"],
   ]],
-  ['Inventions', [
-    ['Qui a inventé le téléphone, selon la version la plus connue ?', 'Graham Bell'],
-    ['Quel Français a inventé un alphabet pour les aveugles ?', 'Louis Braille'],
-    ['Quel objet Gutenberg a-t-il perfectionné vers 1450 ?', 'L’imprimerie (la presse à caractères mobiles)'],
+  ["Harry Potter", [
+    ["Qui a écrit la saga « Harry Potter » ?", "J. K. Rowling", ["Rowling"]],
+    ["Dans quel tome de Harry Potter rencontre-t-on, sans le savoir, un premier Horcruxe : le journal de Tom Jedusor ?", "La Chambre des secrets", ["tome 2", "le deuxième"]],
+    ["Combien de tomes compte la saga « Harry Potter » ?", "7", ["sept"]],
+    ["Quel est le prénom du père de Harry Potter ?", "James", ["James Potter"]],
   ]],
-  ['Transports', [
-    ['Quel train français a battu le record du monde de vitesse sur rail en 2007 ?', 'Le TGV'],
-    ['Quel avion supersonique franco-britannique a volé de 1976 à 2003 ?', 'Le Concorde'],
-    ['Quel tunnel relie la France à l’Angleterre ?', 'Le tunnel sous la Manche'],
+  ["Les Beatles", [
+    ["De quel instrument jouait principalement Ringo Starr dans les Beatles ?", "La batterie"],
+    ["La chanson des Beatles « Now and Then », sortie en 2023, est née d’une maquette inachevée de quel membre du groupe ?", "John Lennon", ["Lennon"]],
+    ["Sur la pochette de l’album « Abbey Road », quel Beatles traverse le passage piéton pieds nus ?", "Paul McCartney", ["Paul", "McCartney"]],
+    ["Qui était le plus jeune des quatre Beatles ?", "George Harrison", ["George", "Harrison"]],
   ]],
-  ['Montagne', [
-    ['Quel est le plus haut sommet des Pyrénées ?', 'L’Aneto'],
-    ['Quel animal des montagnes siffle pour prévenir les siens d’un danger ?', 'La marmotte'],
-    ['Quel chien de montagne porte un tonneau au cou dans la légende ?', 'Le saint-bernard'],
+  ["Pop des années 80", [
+    ["Quel groupe britannique a chanté « Rio », « Girls on Film » et « The Reflex » ?", "Duran Duran"],
+    ["Selon le tube de Belinda Carlisle, « Heaven is a place on… » quoi ?", "Earth", ["La Terre", "Terre"]],
+    ["Quel groupe a eu un tube en 1982 avec la chanson « Africa » ?", "Toto"],
+    ["Quel groupe des années 80 avait pour chanteur Boy George ?", "Culture Club"],
   ]],
-  ['Mer et plage', [
-    ['Comment s’appelle le drapeau qui interdit la baignade ?', 'Le drapeau rouge'],
-    ['Quel crustacé marche de côté ?', 'Le crabe'],
-    ['Quelle célèbre dune est la plus haute d’Europe ?', 'La dune du Pilat'],
+  ["Première Guerre mondiale", [
+    ["En quelle année a commencé la Première Guerre mondiale ?", "1914"],
+    ["Quelle bataille de 1916, la plus longue de la Première Guerre mondiale, a duré environ 300 jours ?", "Verdun", ["bataille de Verdun"]],
+    ["Quel était le surnom de l’as de l’aviation allemand Manfred von Richthofen ?", "Le Baron rouge"],
+    ["Pendant la Première Guerre mondiale, comment appelait-on l’alliance formée par l’Allemagne, l’Autriche-Hongrie, l’Empire ottoman et la Bulgarie ?", "Les puissances centrales", ["Empires centraux"]],
   ]],
-  ['Régions de France', [
-    ['Quelle région a pour capitale Rennes ?', 'La Bretagne'],
-    ['Dans quelle région se trouve le Mont-Saint-Michel ?', 'La Normandie'],
-    ['Quelle île est surnommée l’île de Beauté ?', 'La Corse'],
+  ["Star Wars", [
+    ["Dans la chronologie de Star Wars, entre quels épisodes se situe « Rogue One » ?", "Entre l’épisode III et l’épisode IV", ["juste avant l’épisode IV", "3 et 4"]],
+    ["Quel acteur incarne Han Solo dans la saga Star Wars originale ?", "Harrison Ford"],
+    ["Dans « Star Wars : Le Réveil de la Force », comment s’appelle le petit droïde orange et blanc en forme de boule ?", "BB-8"],
+    ["Quel acteur incarne Obi-Wan Kenobi dans les épisodes I à III de Star Wars ?", "Ewan McGregor", ["McGregor"]],
   ]],
-  ['Paris', [
-    ['Quelle cathédrale parisienne a brûlé en 2019 ?', 'Notre-Dame de Paris'],
-    ['Quel quartier perché est célèbre pour ses peintres et le Sacré-Cœur ?', 'Montmartre'],
-    ['Combien d’arrondissements compte Paris ?', '20'],
+  ["Pop", [
+    ["Quel chanteur américain a écrit « Nothing Compares 2 U », rendue célèbre par Sinéad O’Connor ?", "Prince"],
+    ["De quel pays est originaire le tube planétaire « Gangnam Style » ?", "La Corée du Sud", ["Corée"]],
+    ["Quelle chanteuse Kanye West a-t-il interrompue en pleine remise de prix aux MTV Video Music Awards 2009 ?", "Taylor Swift"],
+    ["Dans « K-pop », que signifie le K ?", "Korean (coréen)", ["Coréen", "Korean", "Corée"]],
   ]],
-  ['Langue française', [
-    ['Quel est le pluriel de « cheval » ?', 'Chevaux'],
-    ['Comment appelle-t-on un mot qui se lit pareil dans les deux sens, comme « radar » ?', 'Un palindrome'],
-    ['Combien de lettres compte l’alphabet français ?', '26'],
+  ["Physique", [
+    ["En aérodynamique, comment s’appelle la force qui maintient un avion en l’air en le poussant vers le haut ?", "La portance"],
+    ["Quelle est l’unité de mesure de la résistance électrique ?", "L’ohm"],
+    ["Quel animal est au cœur de la plus célèbre expérience de pensée d’Erwin Schrödinger ?", "Un chat"],
+    ["Quelle loi de l’électricité s’écrit U = R × I ?", "La loi d’Ohm", ["Ohm"]],
   ]],
-  ['Expressions', [
-    ['Que veut dire « poser un lapin » ?', 'Ne pas venir à un rendez-vous'],
-    ['Que veut dire « avoir le cafard » ?', 'Être triste, déprimé'],
-    ['Que veut dire « coûter les yeux de la tête » ?', 'Coûter très cher'],
+  ["Drapeaux", [
+    ["Combien d’étoiles figurent sur le drapeau de la Nouvelle-Zélande ?", "4", ["quatre"]],
+    ["Quel pays a une feuille d’érable sur son drapeau ?", "Canada"],
+    ["Quelle nation du Royaume-Uni a un dragon sur son drapeau ?", "Le pays de Galles", ["Galles"]],
+    ["De quelle couleur est le disque sur le drapeau japonais ?", "Rouge"],
   ]],
-  ['Noël', [
-    ['Comment s’appellent les animaux qui tirent le traîneau du père Noël ?', 'Les rennes'],
-    ['Quel renne a le nez rouge ?', 'Rudolph'],
-    ['Quel gâteau en forme de rondin mange-t-on à Noël en France ?', 'La bûche de Noël'],
+  ["XXe siècle", [
+    ["En quelle année a eu lieu le krach de Wall Street ?", "1929"],
+    ["Dans quelle guerre George Orwell s’est-il engagé comme volontaire et a-t-il failli mourir ?", "La guerre d’Espagne", ["guerre civile espagnole"]],
+    ["Pol Pot était le dictateur de quel pays ?", "Le Cambodge", ["Kampuchéa"]],
+    ["Quel pays a affronté le Royaume-Uni lors de la guerre des Malouines en 1982 ?", "L’Argentine"],
   ]],
-  ['Télévision', [
-    ['Quel jeu télévisé est animé dans un fort sur la côte atlantique ?', 'Fort Boyard'],
-    ['Dans quelle émission doit-on trouver « le mot le plus long » et « le compte est bon » ?', 'Des chiffres et des lettres'],
-    ['Quel personnage en peluche orange présentait « Bonne nuit les petits » avec Nicolas et Pimprenelle ?', 'Nounours'],
+  ["Médecine", [
+    ["Quel organe est principalement touché par la maladie d’Alzheimer ?", "Le cerveau"],
+    ["Sur quelle partie du corps pratique-t-on une rhinoplastie ?", "Le nez"],
+    ["Quelle partie du corps est fragilisée par l’ostéoporose ?", "Les os", ["Le squelette"]],
+    ["Quel organe est touché par le glaucome ?", "L’œil", ["Les yeux", "Yeux"]],
   ]],
-  ['Super-héros', [
-    ['De quelle planète vient Superman ?', 'Krypton'],
-    ['Quel super-héros a un bouclier aux couleurs du drapeau américain ?', 'Captain America'],
-    ['Quel milliardaire se cache sous l’armure d’Iron Man ?', 'Tony Stark'],
+  ["Japon", [
+    ["Comment s’appelle l’art japonais du pliage de papier ?", "L’origami"],
+    ["Quelle technique de massage japonaise signifie littéralement « pression des doigts » ?", "Le shiatsu"],
+    ["Quel titre portaient les chefs militaires qui ont dirigé le Japon du XIIe au XIXe siècle ?", "Shogun", ["shogoun"]],
+    ["Quelle est la plus grande île du Japon ?", "Honshū"],
   ]],
-  ['Contes', [
-    ['Combien de nains accompagnent Blanche-Neige ?', 'Sept'],
-    ['Que perd Cendrillon en quittant le bal ?', 'Sa pantoufle de verre'],
-    ['Quel animal le Petit Chaperon rouge rencontre-t-il dans la forêt ?', 'Le loup'],
+  ["Architecture", [
+    ["Quel type d’arc est l’élément emblématique de l’architecture gothique ?", "L’arc brisé", ["ogive", "arc en ogive"]],
+    ["Frank Lloyd Wright est l’architecte de quel célèbre musée new-yorkais en forme de spirale ?", "Le Guggenheim", ["musée Guggenheim"]],
+    ["À quel grand mouvement architectural du XXe siècle Le Corbusier est-il associé ?", "Le modernisme", ["mouvement moderne", "architecture moderne", "fonctionnalisme", "style international"]],
+    ["Quel architecte a conçu la pyramide du Louvre ?", "Ieoh Ming Pei", ["Pei", "I. M. Pei"]],
   ]],
-  ['Chiens et chats', [
-    ['Quelle race de chien a des taches noires sur un pelage blanc, comme dans un célèbre Disney ?', 'Le dalmatien'],
-    ['Quel chat de race est connu pour ne pas avoir de poils ?', 'Le sphynx'],
-    ['Quel est le plus petit chien du monde par la race ?', 'Le chihuahua'],
+  ["Grèce antique", [
+    ["Quel sculpteur grec a réalisé la statue d’Athéna Parthénos du Parthénon ?", "Phidias"],
+    ["Avec quel poison le philosophe Socrate a-t-il été exécuté ?", "La ciguë"],
+    ["À quel poète grec attribue-t-on l’Odyssée ?", "Homère"],
+    ["Quel philosophe fut le précepteur d’Alexandre le Grand ?", "Aristote"],
   ]],
-  ['Oiseaux', [
-    ['Quel oiseau est le symbole de la France ?', 'Le coq'],
-    ['Quel oiseau nocturne hulule ?', 'La chouette (ou le hibou)'],
-    ['Quel oiseau bat des ailes si vite qu’il peut faire du surplace devant une fleur ?', 'Le colibri'],
+  ["Science-fiction", [
+    ["Dans « Le Guide du voyageur galactique », quelle est la réponse à la grande question sur la vie, l’univers et le reste ?", "42", ["quarante-deux"]],
+    ["Qui a écrit le roman « Fahrenheit 451 » ?", "Ray Bradbury", ["Bradbury"]],
+    ["Dans « Le Guide du voyageur galactique », quel est le dernier message des dauphins avant de quitter la Terre ?", "« Salut, et encore merci pour le poisson »", ["merci pour le poisson"]],
+    ["Dans « Blade Runner », comment appelle-t-on les androïdes à apparence humaine ?", "Les réplicants"],
+  ]],
+  ["Le Seigneur des anneaux", [
+    ["Dans « Le Seigneur des anneaux », combien d’anneaux de pouvoir furent donnés aux rois des Hommes ?", "9", ["neuf"]],
+    ["Dans « Le Hobbit », qui tue le dragon Smaug ?", "Bard", ["Bard l’Archer"]],
+    ["Dans « Les Deux Tours », vers quelle forteresse de Saroumane les orques veulent-ils emmener Merry et Pippin ?", "À Isengard", ["Isengard"]],
+    ["Quel personnage chantant de la Vieille Forêt, insensible au pouvoir de l’Anneau, a été supprimé du film « La Communauté de l’anneau » de Peter Jackson ?", "Tom Bombadil", ["Bombadil"]],
+  ]],
+  ["Disney", [
+    ["Dans « Le Livre de la jungle », quel type de serpent est Kaa ?", "Un python"],
+    ["Quel est le tout premier long métrage d’animation des studios Disney, sorti en 1937 ?", "Blanche-Neige et les Sept Nains", ["Blanche-Neige"]],
+    ["Le film Disney « Vaiana » s’inspire de quelle culture ?", "La culture polynésienne", ["Polynésie", "polynésienne"]],
+    ["Quel classique Disney sorti en 1970 met en scène une famille de chats à Paris ?", "Les Aristochats"],
+  ]],
+  ["Super-héros", [
+    ["Quel super-héros a été incarné au cinéma par Michael Keaton, Val Kilmer, George Clooney et Christian Bale ?", "Batman"],
+    ["Quel acteur joue Batman dans le film de Tim Burton de 1989 ?", "Michael Keaton", ["Keaton"]],
+    ["Quel méchant masqué affronte Batman dans « The Dark Knight Rises » de Christopher Nolan ?", "Bane"],
+    ["Quel acteur joue Bruce Wayne dans « The Dark Knight » (2008) ?", "Christian Bale", ["Bale"]],
+  ]],
+  ["Pop des années 90", [
+    ["Quel ancien membre de Take That a sorti le tube « Angels » en 1997 ?", "Robbie Williams"],
+    ["Dans quel boys band Justin Timberlake a-t-il débuté dans les années 1990 ?", "*NSYNC"],
+    ["Quel groupe dano-norvégien a chanté « Barbie Girl » en 1997 ?", "Aqua"],
+    ["Quelle Spice Girl était surnommée « Ginger Spice » ?", "Geri Halliwell", ["Geri"]],
+  ]],
+  ["Musique classique", [
+    ["Quel compositeur a écrit la « Sonate au clair de lune » ?", "Ludwig van Beethoven", ["Beethoven"]],
+    ["De quoi est essentiellement constituée l’œuvre « 4′33″ » du compositeur John Cage ?", "De silence", ["Le silence", "Silence"]],
+    ["Quel compositeur américain a écrit « Rhapsody in Blue » ?", "George Gershwin", ["Gershwin"]],
+    ["Dans « Pierre et le Loup » de Prokofiev, quel instrument représente le loup ?", "Le cor", ["Les cors", "Cor d’harmonie", "Cors"]],
+  ]],
+  ["Montagnes", [
+    ["Quel est le plus haut sommet d’Afrique ?", "Le Kilimandjaro", ["Kilimanjaro"]],
+    ["Quel est le plus haut sommet d’Amérique du Sud ?", "L’Aconcagua"],
+    ["Quel est le plus haut sommet d’Amérique du Nord, en Alaska ?", "Le Denali", ["mont McKinley", "McKinley"]],
+    ["Sur quel continent se trouve la cordillère des Andes ?", "Amérique du Sud"],
+  ]],
+  ["Rois d’Angleterre", [
+    ["À quelle dynastie royale anglaise appartenait Henri VIII ?", "Les Tudor"],
+    ["Quel roi d’Angleterre a été tué à la bataille de Bosworth en 1485 ?", "Richard III"],
+    ["Comment appelle-t-on la guerre civile anglaise du XVe siècle entre les maisons d’York et de Lancastre ?", "La guerre des Deux-Roses", ["guerre des Roses"]],
+    ["Quel conspirateur anglais, dont le masque est devenu un symbole, a tenté de faire sauter le Parlement en 1605 ?", "Guy Fawkes", ["Fawkes"]],
+  ]],
+  ["Moyen Âge", [
+    ["Combien d’années a réellement duré la guerre de Cent Ans ?", "116 ans", ["116"]],
+    ["Quel pape a couronné Charlemagne empereur le jour de Noël de l’an 800 ?", "Léon III"],
+    ["En quelle année Guillaume le Conquérant s’est-il emparé de l’Angleterre ?", "1066"],
+    ["En quelle année Constantinople a-t-elle été prise par les Ottomans ?", "1453"],
+  ]],
+  ["James Bond", [
+    ["Pour quel James Bond Adele a-t-elle écrit et chanté la chanson du générique ?", "Skyfall"],
+    ["Quelle chanteuse interprète la chanson du film « Goldfinger » ?", "Shirley Bassey", ["Bassey"]],
+    ["De quel pays du Royaume-Uni est originaire Shirley Bassey, interprète de « Goldfinger » ?", "Le pays de Galles", ["Galles"]],
+    ["Quelle chanteuse interprète la chanson du James Bond « GoldenEye » (1995) ?", "Tina Turner"],
+  ]],
+  ["Hard rock", [
+    ["Quel groupe australien a sorti l’album « Back in Black » ?", "AC/DC"],
+    ["De quel groupe de heavy metal Ozzy Osbourne était-il le chanteur ?", "Black Sabbath"],
+    ["Quel groupe de rock britannique a un batteur manchot, Rick Allen ?", "Def Leppard"],
+    ["Qui est le chanteur du groupe Guns N’ Roses ?", "Axl Rose"],
+  ]],
+  ["Rap", [
+    ["Quel est le vrai nom du rappeur Eminem ?", "Marshall Mathers"],
+    ["Quel acteur oscarisé chante le refrain de « Gold Digger » de Kanye West ?", "Jamie Foxx"],
+    ["De quelle ville américaine le rappeur Pitbull est-il originaire ?", "Miami"],
+    ["Quelle chanteuse britannique est échantillonnée dans le tube « Stan » d’Eminem ?", "Dido"],
+  ]],
+  ["Marine", [
+    ["Comment les marins appellent-ils l’arrière d’un bateau ?", "La poupe"],
+    ["Comment les marins appellent-ils le côté droit d’un bateau ?", "Tribord"],
+    ["Comment les marins appellent-ils le côté gauche d’un bateau ?", "Bâbord"],
+    ["Comment appelle-t-on l’avant d’un bateau ?", "La proue", ["étrave"]],
+  ]],
+  ["Boissons", [
+    ["Quel alcool est fabriqué à partir de la mélasse de canne à sucre ?", "Le rhum"],
+    ["Quelle boisson alcoolisée, originaire de Pologne et de Russie, est distillée à partir de céréales ou de pommes de terre ?", "Vodka"],
+    ["Quel alcool est principalement aromatisé aux baies de genièvre ?", "Le gin"],
+    ["Avec quel agrume aromatise-t-on le thé Earl Grey ?", "La bergamote"],
+  ]],
+  ["Astrologie", [
+    ["Quel signe du zodiaque se situe entre la Vierge et le Scorpion ?", "La Balance"],
+    ["Quel signe du zodiaque est représenté par des jumeaux ?", "Gémeaux"],
+    ["Quel signe du zodiaque est représenté par un crabe ?", "Cancer"],
+    ["Quel est le signe astrologique d’une personne née le jour de la Saint-Valentin ?", "Verseau"],
+  ]],
+  ["Religions", [
+    ["Comment s’appelle le Nouvel An juif ?", "Roch Hachana", ["Rosh Hashanah"]],
+    ["Le Coran est le livre saint de quelle religion ?", "L’islam"],
+    ["Les Védas sont les textes sacrés de quelle religion ?", "L’hindouisme"],
+    ["Joseph Smith est le fondateur de quelle religion ?", "Le mormonisme", ["mormons", "Église de Jésus-Christ des saints des derniers jours"]],
+  ]],
+  ["Rome antique", [
+    ["À quelle date tombent les ides de mars, jour de l’assassinat de Jules César ?", "Le 15 mars"],
+    ["Qui fut le premier empereur romain ?", "Auguste", ["Octave", "Octavien"]],
+    ["Sous quel empereur l’Empire romain a-t-il atteint sa plus grande étendue ?", "Trajan"],
+    ["En quelle année l’éruption du Vésuve a-t-elle détruit Pompéi ?", "79", ["79 après J.-C.", "en 79"]],
+  ]],
+  ["Chine", [
+    ["Qui fut le premier président de la République populaire de Chine ?", "Mao Zedong", ["Mao", "Mao Tsé-toung"]],
+    ["En quelle année le Royaume-Uni a-t-il rétrocédé Hong Kong à la Chine ?", "1997"],
+    ["Quel stratège chinois de l’Antiquité est l’auteur de « L’Art de la guerre » ?", "Sun Tzu", ["Sun Zi"]],
+    ["En quelle année la République populaire de Chine a-t-elle été proclamée ?", "1949"],
+  ]],
+  ["Géologie", [
+    ["Comment s’appelle la fine couche la plus externe de la Terre ?", "La croûte terrestre", ["Croûte", "Écorce terrestre"]],
+    ["Comment appelle-t-on une roche transformée par une chaleur ET une pression intenses ?", "Une roche métamorphique", ["Métamorphique"]],
+    ["Quel minéral, le plus tendre de tous, occupe le premier rang de l’échelle de dureté de Mohs ?", "Le talc"],
+    ["Quel est l’âge approximatif de la Terre ?", "4,5 milliards d’années", ["4,6 milliards d’années", "Environ 4,5 milliards"]],
+  ]],
+  ["Psychologie", [
+    ["Quel psychiatre suisse a popularisé les notions d’introversion et d’extraversion ?", "Carl Gustav Jung", ["Jung", "Carl Jung"]],
+    ["Comment appelle-t-on, en psychologie, le malaise ressenti quand on tient des croyances contradictoires ?", "La dissonance cognitive"],
+    ["Quel médecin viennois est considéré comme le père de la psychanalyse ?", "Sigmund Freud", ["Freud"]],
+    ["Comment s’appelle le biais cognitif qui pousse les moins compétents à surestimer leurs capacités ?", "L’effet Dunning-Kruger", ["Dunning-Kruger"]],
+  ]],
+  ["Oiseaux", [
+    ["Le kakapo, gros perroquet nocturne incapable de voler, ne vit que dans un seul pays. Lequel ?", "La Nouvelle-Zélande"],
+    ["De quelle couleur est la femelle du merle noir ?", "Brune", ["marron"]],
+    ["Grâce à ses piqués, quel est l’animal le plus rapide du monde ?", "Le faucon pèlerin"],
+  ]],
+  ["Santé", [
+    ["Quel est le nom courant de l’encéphalopathie spongiforme bovine ?", "La maladie de la vache folle", ["vache folle"]],
+    ["Contre quel type d’infection les antibiotiques sont-ils efficaces ?", "Les infections bactériennes", ["bactéries", "bactérienne"]],
+    ["Quelle est la principale substance addictive du tabac ?", "La nicotine"],
+  ]],
+  ["Fantasy", [
+    ["Qui est l’auteur de la saga « Le Trône de fer » (« Game of Thrones ») ?", "George R. R. Martin", ["George Martin"]],
+    ["Combien de tomes compte la saga « Le Monde de Narnia » ?", "7", ["sept"]],
+    ["Dans « Eragon », comment s’appelle la dragonne d’Eragon ?", "Saphira"],
+  ]],
+  ["Bible", [
+    ["Quel est le quatrième livre de l’Ancien Testament ?", "Les Nombres"],
+    ["Selon la Genèse, en combien de jours Dieu a-t-il créé le monde, avant de se reposer ?", "6", ["six"]],
+    ["Quel est le premier livre de l’Ancien Testament ?", "La Genèse"],
+  ]],
+  ["Marvel", [
+    ["Quel acteur incarne Thanos dans « Avengers: Infinity War » et « Endgame » ?", "Josh Brolin", ["Brolin"]],
+    ["Quel duo de frères a réalisé « Avengers: Endgame » ?", "Les frères Russo", ["Russo"]],
+    ["Quel super-héros Chris Evans a-t-il incarné avant Captain America ?", "La Torche humaine", ["Johnny Storm"]],
+  ]],
+  ["Queen", [
+    ["La chanson de Queen « A Kind of Magic » figure dans quel film de 1986 ?", "Highlander"],
+    ["Qui était le bassiste du groupe Queen ?", "John Deacon"],
+    ["Quelle chanson de Queen et David Bowie fournit la ligne de basse de « Ice Ice Baby » de Vanilla Ice ?", "Under Pressure"],
+  ]],
+  ["Daft Punk", [
+    ["Quel tube de Daft Punk, extrait de « Random Access Memories », est chanté par Pharrell Williams ?", "Get Lucky"],
+    ["Quel est le titre du tout premier album studio de Daft Punk, sorti en 1997 ?", "Homework"],
+    ["De quel album de Daft Punk est extrait « Harder, Better, Faster, Stronger » ?", "Discovery"],
+  ]],
+  ["Philosophie", [
+    ["Quel philosophe allemand a écrit « Ce qui ne me tue pas me rend plus fort » ?", "Friedrich Nietzsche", ["Nietzsche"]],
+    ["Quel philosophe français est considéré comme le père de la philosophie moderne ?", "René Descartes", ["Descartes"]],
+    ["Quel philosophe a écrit « Je pense, donc je suis » ?", "Descartes", ["René Descartes"]],
+  ]],
+  ["Monnaies", [
+    ["Quelle est la monnaie de l’Inde et du Pakistan ?", "La roupie"],
+    ["Quelle est la monnaie de la Pologne ?", "Le złoty", ["zloty"]],
+    ["Quelle était la monnaie de l’Allemagne avant l’euro ?", "Le mark", ["Deutsche Mark", "mark allemand"]],
+  ]],
+  ["Îles", [
+    ["À quel pays appartient l’île de Tasmanie ?", "Australie"],
+    ["À quel royaume le Groenland appartient-il ?", "Danemark"],
+    ["Quelle est la plus grande île du monde, hors continents ?", "Le Groenland"],
+  ]],
+  ["Jeux olympiques", [
+    ["Dans quelle ville se sont déroulés les Jeux olympiques d’été de 1992 ?", "Barcelone"],
+    ["Quelle ville a accueilli les Jeux olympiques d’été de 2020, disputés en 2021 à cause du Covid ?", "Tokyo"],
+    ["Dans quel pays se trouve Sotchi, ville hôte des Jeux olympiques d’hiver 2014 ?", "La Russie"],
+  ]],
+  ["Égypte antique", [
+    ["Le corps du Sphinx de Gizeh est celui de quel animal ?", "Le lion"],
+    ["Que symbolise l’ankh, la croix ansée égyptienne ?", "La vie", ["vie éternelle"]],
+    ["Dans le mythe égyptien, quel dieu a assassiné son frère Osiris ?", "Seth", ["Set"]],
+  ]],
+  ["Frontières", [
+    ["Entre quels deux pays se trouve la plus longue frontière terrestre du monde ?", "Canada et États-Unis", ["États-Unis et Canada"]],
+    ["Avec combien de pays les États-Unis partagent-ils une frontière terrestre ?", "2", ["deux", "Canada et Mexique"]],
+    ["Avec combien de pays le Mexique partage-t-il une frontière terrestre ?", "3", ["trois"]],
+  ]],
+  ["Antiquité", [
+    ["Quel volcan a enseveli la ville romaine de Pompéi en l’an 79 ?", "Le Vésuve"],
+    ["Quel général carthaginois a franchi les Alpes avec des éléphants pour attaquer Rome ?", "Hannibal"],
+    ["Comment appelle-t-on les anciennes routes commerciales qui reliaient l’Orient et l’Occident ?", "La route de la soie", ["routes de la soie"]],
+  ]],
+  ["Présidents américains", [
+    ["Qui fut le premier président des États-Unis ?", "George Washington", ["Washington"]],
+    ["Quel est le seul président américain à avoir été élu quatre fois ?", "Franklin D. Roosevelt", ["Roosevelt", "FDR", "Franklin Roosevelt"]],
+    ["Où se trouvait Abraham Lincoln lorsqu’il a été assassiné en 1865 ?", "Au théâtre", ["théâtre", "au théâtre Ford"]],
+  ]],
+  ["URSS", [
+    ["Dans quel pays actuel Staline est-il né ?", "La Géorgie"],
+    ["Qui a mené la révolution bolchevique de 1917 en Russie ?", "Lénine", ["Vladimir Lénine"]],
+    ["Quel révolutionnaire russe, exilé par Staline, a été assassiné au Mexique en 1940 ?", "Léon Trotski", ["Trotski", "Trotsky"]],
+  ]],
+  ["Grandes découvertes", [
+    ["Dans quel archipel l’explorateur Magellan a-t-il été tué en 1521 ?", "Les Philippines"],
+    ["Quel navigateur néerlandais fut le premier Européen à découvrir la Nouvelle-Zélande ?", "Abel Tasman", ["Tasman"]],
+    ["Dans quel archipel Christophe Colomb a-t-il touché terre pour la première fois en 1492 ?", "Les Bahamas"],
+  ]],
+  ["XIXe siècle", [
+    ["En quelle année le canal de Suez a-t-il été inauguré ?", "1869"],
+    ["Quel diplomate français est à l’origine du percement du canal de Suez ?", "Ferdinand de Lesseps", ["Lesseps"]],
+    ["Qui fut le premier chancelier de l’Allemagne unifiée en 1871 ?", "Otto von Bismarck", ["Bismarck"]],
+  ]],
+  ["Mythologie romaine", [
+    ["Quel est le nom du dieu romain de la guerre ?", "Mars"],
+    ["Quel dieu romain à deux visages, gardien des portes, n’a pas d’équivalent grec ?", "Janus"],
+    ["Quel est le dieu romain du feu et des forges ?", "Vulcain"],
+  ]],
+  ["Mythologie nordique", [
+    ["Dans la mythologie nordique, de quelle plante est faite l’arme qui tue le dieu Baldr ?", "Le gui"],
+    ["Dans la mythologie nordique, de quel dieu Hel, la reine des morts, est-elle la fille ?", "Loki"],
+    ["Comment s’appelle l’arbre du monde, ou « arbre de vie », de la mythologie nordique ?", "Yggdrasil"],
+  ]],
+  ["Botanique", [
+    ["Quel pigment donne leur couleur verte aux feuilles des plantes ?", "La chlorophylle"],
+    ["Comment s’appelle l’organe mâle de la fleur, qui produit le pollen ?", "L’étamine", ["Les étamines"]],
+    ["Vers quoi se tourne un organisme dit « héliotrope » ?", "Le Soleil", ["La lumière", "Lumière"]],
   ]],
 ];

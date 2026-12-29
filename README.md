@@ -66,15 +66,15 @@ Tout est dans [`public/shared/bank/`](public/shared/bank/), un fichier par manch
 
 | Fichier | Contenu | Par partie |
 |---|---|---|
-| `nuggets.js` | 247 questions éclair | 12 |
-| `selpoivre.js` | 143 affirmations vrai/faux | 8 |
-| `additions.js` | 117 énigmes | 5 |
-| `menus.js` | 45 thèmes de 3 questions | 1 par équipe |
-| `burgers.js` | 46 questions pièges | 5 |
+| `nuggets.js` | 516 questions éclair | 12 |
+| `selpoivre.js` | 257 affirmations vrai/faux | 8 |
+| `additions.js` | 134 énigmes | 5 |
+| `menus.js` | 85 thèmes de 3 ou 4 questions | 1 par équipe |
+| `burgers.js` | 59 questions pièges | 5 |
 | `pubs.js` | 60 produits | 1 par équipe |
 | `defis.js` | titres à mimer, objets à dessiner, virelangues… | 1 défi par équipe |
 
-Les contenus marqués `// ajouts` ne viennent pas du cahier des charges : **à relire avant une soirée**.
+**D’où viennent les questions :** les Nuggets, Sel ou Poivre et Menus sont adaptés en français à partir d’[Open Trivia DB](https://opentdb.com) (licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) : on peut les réutiliser en citant la source et en gardant la même licence). Sur environ 2 400 questions anglaises, seules celles jouables sans choix, connues en France et toujours vraies en 2026 ont été gardées, puis chacune a été revérifiée (véracité, réponse unique, formulation) par une seconde relecture indépendante. Les Additions et les Burgers de la mort ont été relus de la même façon.
 
 **Pas de répétition :** l'écran retient tout ce qui a déjà été joué, d'une partie à l'autre, et ne repropose rien tant que toute la banque n'y est pas passée (environ 20 parties pour les Nuggets). Cette mémoire est enregistrée dans le navigateur de l'écran de jeu : utilisez le même appareil (et le même navigateur) d'une soirée à l'autre. Pour ajouter des questions, il suffit d'ajouter des lignes dans ces fichiers.
 

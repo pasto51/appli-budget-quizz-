@@ -142,10 +142,10 @@ export const TWISTS = [
 
 export const PRODUCTS = PUBS;
 
-export const NUGGETS = NUGGET_BANK.map(([q, a]) => ({ q, a }));
+export const NUGGETS = NUGGET_BANK.map(([q, a, alt]) => ({ q, a, ...(alt ? { alt } : {}) }));
 export const SEL_POIVRE = SEL_BANK.map(([q, sel, why]) => ({ q, sel, why }));
 export const ADDITIONS = ADD_BANK.map(([words, a]) => ({ words, a }));
-export const MENUS = MENU_BANK.map(([theme, qs]) => ({ theme, qs: qs.map(([q, a]) => ({ q, a })) }));
+export const MENUS = MENU_BANK.map(([theme, qs]) => ({ theme, qs: qs.map(([q, a, alt]) => ({ q, a, ...(alt ? { alt } : {}) })) }));
 export const BURGERS = BURGER_BANK.map(([q, a]) => ({ q, a }));
 
 // ---------- Défis ----------

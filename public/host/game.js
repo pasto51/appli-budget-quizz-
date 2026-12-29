@@ -488,7 +488,7 @@ export function checkMenusTogether() {
   const R = S.R;
   for (const id of R.order) {
     const qs = C.MENUS[R.picks[id]].qs;
-    R.ok[id] = [...Array(menuQs()).keys()].map((k) => matches(R.answers[id][k] || '', qs[k].a));
+    R.ok[id] = [...Array(menuQs()).keys()].map((k) => [qs[k].a, ...(qs[k].alt || [])].some((a) => matches(R.answers[id][k] || '', a)));
   }
   R.step = 'check-all';
   R.ti = 0;
@@ -519,6 +519,11 @@ export function validateMenuTeam() {
   sync();
 }
 
+// nombres écrits en toutes lettres, pour que « 11 » et « onze » se valent
+const NUMBERS = Object.fromEntries(
+  'zero deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize'.split(' ').map((w, i) => [w, i ? i + 1 : 0]).concat([['vingt', 20], ['trente', 30], ['cent', 100], ['mille', 1000]]),
+);
+
 // réponse écrite ≈ bonne réponse ? (accents, majuscules, articles et petites fautes ignorés)
 export function matches(given, expected) {
   const norm = (s) =>
@@ -529,7 +534,8 @@ export function matches(given, expected) {
       .replace(/[^a-z0-9 ]+/g, ' ')
       .replace(/\b(le|la|les|l|un|une|des|du|de|d|the)\b/g, ' ')
       .replace(/\s+/g, ' ')
-      .trim();
+      .trim()
+      .replace(/^[a-z]+$/, (w) => (w in NUMBERS ? String(NUMBERS[w]) : w)); // « onze » = « 11 »
   const g = norm(given);
   const e = norm(expected);
   if (!g || !e) return false;

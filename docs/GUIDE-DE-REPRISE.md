@@ -52,13 +52,14 @@ GitHub à chaque envoi (`.github/workflows/tests.yml`).
 Tout est dans `public/shared/bank/`. Une ligne = un contenu :
 
 ```js
-// nuggets.js : [question, réponse]
+// nuggets.js : [question, réponse, [autres réponses acceptées] (facultatif)]
 ['Quelle est la capitale du Portugal ?', 'Lisbonne'],
 // selpoivre.js : [affirmation, vrai ?, explication]   (true = Sel, false = Poivre)
 ['Les pieuvres ont trois cœurs.', true, 'Deux pompent le sang vers les branchies…'],
 // additions.js : [[mots], lien]
 [['Athos', 'Porthos', 'Aramis'], 'Les Trois Mousquetaires'],
-// menus.js : [thème, [[question, réponse] × 3 ou plus]]
+// menus.js : [thème, [[question, réponse, [variantes]?] × 3 ou plus]]
+//   (les variantes servent à la correction automatique de « Menus tous en même temps »)
 // burgers.js : [question piège, réponse]
 // pubs.js : 'Un produit'
 ```
