@@ -2,44 +2,8 @@
 // Questions adaptées en français à partir d’Open Trivia DB (https://opentdb.com),
 // licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 // Traduites, triées et vérifiées (véracité, logique, ambiguïté) en décembre 2026.
-// Les premières entrées viennent du cahier des charges du jeu.
 
 export default [
-  ["Cinéma et séries", [
-    ["Quel acteur et réalisateur est à l’origine du Burger Quiz ?", "Alain Chabat"],
-    ["Dans quelle saga entend-on « Je suis ton père » ?", "Star Wars"],
-    ["Quel film d’animation raconte l’histoire d’un petit robot qui nettoie une Terre abandonnée ?", "WALL-E"],
-  ]],
-  ["Années 90 et 2000", [
-    ["Comment s’appelait l’animal virtuel qu’il fallait nourrir sur un petit boîtier à pile ?", "Le Tamagotchi"],
-    ["Quel groupe féminin britannique a chanté « Wannabe » ?", "Les Spice Girls"],
-    ["En quelle année les pièces et billets en euros sont-ils arrivés en France ?", "2002"],
-  ]],
-  ["Géographie et voyages", [
-    ["Quel est le plus petit pays du monde ?", "Le Vatican"],
-    ["Quelle est la capitale de l’Australie ?", "Canberra"],
-    ["Sur quel continent se trouve le désert du Sahara ?", "En Afrique"],
-  ]],
-  ["Cuisine", [
-    ["Quel est l’ingrédient principal du guacamole ?", "L’avocat"],
-    ["De quel pays viennent les sushis ?", "Du Japon"],
-    ["Avec quoi prépare-t-on le houmous ?", "Des pois chiches"],
-  ]],
-  ["Sport", [
-    ["Combien de joueurs une équipe de basket a-t-elle sur le terrain ?", "Cinq"],
-    ["Dans quel sport utilise-t-on un volant ?", "Le badminton"],
-    ["Quelle ville a accueilli les Jeux olympiques d’été en 2024 ?", "Paris"],
-  ]],
-  ["Musique", [
-    ["Combien de cordes a une guitare classique ?", "Six"],
-    ["De quel instrument jouait Louis Armstrong ?", "De la trompette"],
-    ["Quel groupe de Liverpool a chanté « Hey Jude » ?", "Les Beatles"],
-  ]],
-  ["Camping-car et road trip", [
-    ["Quel est le numéro d’urgence valable dans toute l’Europe ?", "Le 112"],
-    ["Dans un camping-car, que désigne le mot « cassette » ?", "Les toilettes : la cassette WC"],
-    ["Quelle est la vitesse maximale sur autoroute en France par temps sec ?", "130 km/h"],
-  ]],
   ["Cinéma", [
     ["Dans quel film Al Pacino lance-t-il « Say hello to my little friend! » ?", "Scarface"],
     ["Comment s’appelle le héros de « Retour vers le futur », joué par Michael J. Fox ?", "Marty McFly", ["Marty"]],

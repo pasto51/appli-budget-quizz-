@@ -410,9 +410,9 @@ test('voix de l’animateur (faux ElevenLabs) : textes du jeu seulement, buzzers
   try {
     const tts = (text) => fetch(`${vserver.url}/api/tts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, voice: 'v-paul' }) });
     assert.equal((await tts('Un texte quelconque assez long pour ne pas être un nom d’équipe')).status, 403);
-    assert.equal((await tts('Combien de pattes a une araignée ?')).status, 200);
-    assert.equal((await tts('Combien de pattes a une araignée ?')).status, 200);
-    assert.equal(fake.calls.filter((c) => c.text === 'Combien de pattes a une araignée ?').length, 1, 'deuxième lecture servie par le cache');
+    assert.equal((await tts('Quel est le nom scientifique de l’espèce humaine actuelle ?')).status, 200);
+    assert.equal((await tts('Quel est le nom scientifique de l’espèce humaine actuelle ?')).status, 200);
+    assert.equal(fake.calls.filter((c) => c.text === 'Quel est le nom scientifique de l’espèce humaine actuelle ?').length, 1, 'deuxième lecture servie par le cache');
 
     const errors = [];
     const host = await openPage(browser, `${vserver.url}/host.html`, { errors });

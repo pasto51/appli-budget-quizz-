@@ -2,21 +2,8 @@
 // Questions adaptées en français à partir d’Open Trivia DB (https://opentdb.com),
 // licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 // Traduites, triées et vérifiées (véracité, logique, ambiguïté) en décembre 2026.
-// Les premières entrées viennent du cahier des charges du jeu.
 
 export default [
-  ["Les pieuvres ont trois cœurs.", true, "Deux pompent le sang vers les branchies, un seul vers le reste du corps."],
-  ["La tour Eiffel est plus haute en été qu’en hiver.", true, "Le fer se dilate avec la chaleur : jusqu’à une quinzaine de centimètres de plus."],
-  ["Les chauves-souris sont aveugles.", false, "Elles voient très bien, en plus de leur sonar naturel."],
-  ["Napoléon était minuscule pour son époque.", false, "Il mesurait environ 1 m 69, plutôt dans la moyenne de l’époque."],
-  ["Un escargot possède des milliers de dents.", true, "Elles sont minuscules et alignées sur sa langue râpeuse."],
-  ["Les bananiers sont des arbres.", false, "Ce sont de très grandes herbes."],
-  ["Les flamants roses naissent roses.", false, "Ils naissent gris et rosissent grâce à ce qu’ils mangent."],
-  ["On voit la Grande Muraille de Chine à l’œil nu depuis la Lune.", false, "Même depuis l’orbite basse, elle est très difficile à repérer."],
-  ["Une tomate est botaniquement un fruit.", true, "Elle vient de la fleur et contient des graines."],
-  ["Le cœur d’une crevette se trouve dans sa tête.", true, "Il est situé dans la partie avant du corps."],
-  ["Les poissons rouges n’ont que trois secondes de mémoire.", false, "Ils retiennent des choses pendant des mois."],
-  ["Le miel peut se conserver des siècles sans se gâter.", true, "Très sucré et très pauvre en eau : les bactéries n’y survivent pas."],
   ["L’animal national de l’Écosse est la licorne.", true, "La licorne figure sur les armoiries écossaises depuis le Moyen Âge, symbole de pureté et de puissance."],
   ["Dans l’espace, quand on pleure, les larmes ne coulent pas : elles restent collées au visage.", true, "Sans gravité, les larmes forment une boule d’eau qui reste accrochée à l’œil et à la peau, comme l’a montré l’astronaute Chris Hadfield."],
   ["Lors du référendum de septembre 2014, l’Écosse a voté pour son indépendance.", false, "Le « non » l’a emporté avec environ 55 % des voix : l’Écosse est restée dans le Royaume-Uni."],

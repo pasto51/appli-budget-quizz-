@@ -66,10 +66,10 @@ Tout est dans [`public/shared/bank/`](public/shared/bank/), un fichier par manch
 
 | Fichier | Contenu | Par partie |
 |---|---|---|
-| `nuggets.js` | 516 questions éclair | 12 |
-| `selpoivre.js` | 257 affirmations vrai/faux | 8 |
+| `nuggets.js` | 502 questions éclair | 12 |
+| `selpoivre.js` | 245 affirmations vrai/faux | 8 |
 | `additions.js` | 134 énigmes | 5 |
-| `menus.js` | 85 thèmes de 3 ou 4 questions | 1 par équipe |
+| `menus.js` | 78 thèmes de 3 ou 4 questions | 1 par équipe |
 | `burgers.js` | 59 questions pièges | 5 |
 | `pubs.js` | 60 produits | 1 par équipe |
 | `defis.js` | titres à mimer, objets à dessiner, virelangues… | 1 défi par équipe |

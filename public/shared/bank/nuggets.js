@@ -2,23 +2,8 @@
 // Questions adaptées en français à partir d’Open Trivia DB (https://opentdb.com),
 // licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 // Traduites, triées et vérifiées (véracité, logique, ambiguïté) en décembre 2026.
-// Les premières entrées viennent du cahier des charges du jeu.
 
 export default [
-  ["Combien de pattes a une araignée ?", "Huit"],
-  ["Quelle est la capitale du Portugal ?", "Lisbonne"],
-  ["Quel insecte fabrique le miel ?", "L’abeille"],
-  ["Combien de joueurs une équipe de football aligne-t-elle sur le terrain, gardien compris ?", "Onze"],
-  ["Comment s’appelle le chien de Tintin ?", "Milou"],
-  ["En quelle année la France a-t-elle gagné sa première Coupe du monde de football ?", "1998"],
-  ["Quel est le symbole chimique de l’or ?", "Au"],
-  ["Quel fromage met-on traditionnellement sur une pizza Margherita ?", "De la mozzarella"],
-  ["Combien y a-t-il de jours dans une année bissextile ?", "366"],
-  ["Quel est le plus long fleuve de France ?", "La Loire"],
-  ["De quelle couleur est la boîte noire d’un avion ?", "Orange"],
-  ["Combien de cases compte un échiquier ?", "64"],
-  ["Quel est le seul mammifère capable de voler vraiment ?", "La chauve-souris"],
-  ["Dans quelle ville se trouve la tour de Pise ?", "À Pise, évidemment"],
   ["Quel est le nom scientifique de l’espèce humaine actuelle ?", "Homo sapiens"],
   ["Le wombat est originaire de quel pays ?", "L’Australie"],
   ["Combien de pattes a un papillon ?", "6", ["six"]],
