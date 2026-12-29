@@ -104,12 +104,19 @@ test('partie avec téléphones : buzz, Sel ou Poivre, reconnexion, Menus, Défis
   await host.click('[data-act=start-round]');
   const performer = (await host.textContent('.perf-team')).includes('Les Poulets') ? 0 : 1;
   await host.click('[data-act=defi-run]');
-  await host.click('[data-act=end-perf]');
-  const voter = [p1, p2][1 - performer];
-  await voter.waitForSelector('.choice[data-value=yes]');
-  await voter.click('.choice[data-value=yes]');
-  await host.waitForSelector('[data-act=next-perf]', { timeout: 10000 });
-  assert.match(await host.textContent('.answer'), /\+2/);
+  if (await host.$('[data-act=defi-found]')) {
+    // défi à faire deviner : l'autre équipe a trouvé
+    await host.click('[data-act=defi-found]');
+    await host.waitForSelector('[data-act=next-perf]');
+    assert.match(await host.textContent('.answer'), /\+1/);
+  } else {
+    await host.click('[data-act=end-perf]');
+    const voter = [p1, p2][1 - performer];
+    await voter.waitForSelector('.choice[data-value=yes]');
+    await voter.click('.choice[data-value=yes]');
+    await host.waitForSelector('[data-act=next-perf]', { timeout: 10000 });
+    assert.match(await host.textContent('.answer'), /\+2/);
+  }
 
   await host.click('[data-act=menu]');
   await host.click('[data-act=m-end]');
@@ -496,5 +503,66 @@ test('appli installable : bouton « Installer », écran de jeu et buzzers hors 
   await off.keyboard.press('2');
   await off.waitForSelector('.bz-winner');
   await context.close();
+  noErrors(errors);
+});
+
+test('Menus tous en même temps (réponses écrites, correction à l’écran) ; défi à faire deviner aux autres équipes', async () => {
+  const errors = [];
+  const host = await openPage(browser, `${server.url}/host.html`, { errors });
+  const code = await setupGame(host, { teams: 2, twistRate: 0, suspense: false, menusTogether: true, rounds: ['menus', 'defis'] });
+  const p1 = await joinPhone(browser, server.url, code, 'ketchup', errors);
+  const p2 = await joinPhone(browser, server.url, code, 'mayo', errors);
+  await host.waitForFunction(() => document.querySelectorAll('.lobby-team.ready').length === 2);
+  await host.click('[data-act=begin]');
+  assert.match(await host.textContent('#stage'), /en même temps/);
+  await host.click('[data-act=start-round]');
+
+  // les deux équipes choisissent leur menu en même temps
+  for (const p of [p1, p2]) {
+    await p.waitForSelector('.choice');
+    await p.click('.choice');
+  }
+  // Ketchup donne les bonnes réponses (lues dans la mémoire de l'écran), Mayo écrit n'importe quoi
+  await p1.waitForSelector('.answer-form');
+  const expected = await host.evaluate(async () => {
+    const C = await import('/shared/content.js');
+    const R = JSON.parse(localStorage['bq.host']).R;
+    return C.MENUS[R.picks.ketchup].qs.map((q) => q.a);
+  });
+  for (let k = 0; k < 3; k++) {
+    for (const [p, text] of [[p1, expected[k].toUpperCase()], [p2, 'je sais pas']]) {
+      await p.waitForSelector(`.answer-form[data-qid$=":${k}"] input:not([disabled])`);
+      await p.fill('.answer-form input', text);
+      await p.click('.answer-form button');
+    }
+  }
+  // correction : réponses justes cochées d'avance, l'écran peut corriger
+  await host.waitForSelector('.mc-row');
+  assert.equal(await host.$$eval('.mc-row.ok', (r) => r.length), 3);
+  await host.click('[data-act=menu-validate]');
+  assert.equal(await host.$$eval('.mc-row.ok', (r) => r.length), 0);
+  await host.click('[data-act=menu-toggle][data-v="0"]'); // l'animateur accepte une réponse
+  await host.click('[data-act=menu-validate]');
+  assert.deepEqual(await scores(host), [4, 1], '3 justes + bonus ; 1 réponse acceptée');
+  await host.click('[data-act=next-round-menus]');
+
+  // Défis : on marque les défis à vote comme « déjà joués » pour tomber sur un défi à faire deviner
+  await host.evaluate(async () => {
+    const C = await import('/shared/content.js');
+    const seen = JSON.parse(localStorage['bq.seen'] || '{}');
+    seen.defis = C.DEFIS.filter((d) => !d.guess).map((d) => d.id);
+    localStorage['bq.seen'] = JSON.stringify(seen);
+  });
+  await host.click('[data-act=start-round]');
+  await host.waitForSelector('[data-act=defi-run]');
+  assert.match(await host.textContent('.rules'), /AUTRES équipes qui devinent/);
+  const performer = (await host.textContent('.perf-team')).includes('Ketchup') ? 0 : 1;
+  const before = await scores(host);
+  await host.click('[data-act=defi-run]');
+  const guesser = [p1, p2][1 - performer];
+  await guesser.waitForFunction(() => document.body.textContent.includes('À vous de deviner'));
+  await host.click('[data-act=defi-found]');
+  await host.waitForSelector('[data-act=next-perf]');
+  assert.deepEqual(await scores(host), before.map((x) => x + 1), '+1 pour celle qui trouve, +1 pour celle qui fait deviner');
   noErrors(errors);
 });

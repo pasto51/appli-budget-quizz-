@@ -86,6 +86,7 @@ export async function setupGame(host, opts = {}) {
   if (opts.wrongAnswer) await host.selectOption('[data-set=wrongAnswer]', opts.wrongAnswer);
   if (opts.suspense === false) await host.uncheck('[data-set=suspense]');
   if (opts.presenter) await host.check('[data-set=presenter]');
+  if (opts.menusTogether != null) await host.setChecked('[data-set=menusTogether]', opts.menusTogether);
   if (opts.rounds) for (const r of ['nuggets', 'selpoivre', 'addition', 'menus', 'pubs', 'defis', 'burger']) await host.setChecked(`[data-round=${r}]`, opts.rounds.includes(r));
   await host.click('[data-act=create]');
   if ((opts.mode || 'net') === 'net') {

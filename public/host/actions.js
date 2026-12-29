@@ -4,7 +4,7 @@
 import * as C from '../shared/content.js';
 import { isMuted, play, setMuted, unlockAudio } from '../shared/sounds.js';
 import { LINES } from '../shared/voicelines.js';
-import { beginRead, bonusLaugh, endRead, endRound, fixAnimals, introRound, judgeBuzz, judgeMenu, laugh, newGame, nextItem, nextMenuQuestion, nextMenuTeam, nextPerformer, nobody, onAction, openVote, revealWithSuspense, startGame, startMenuJudge, startPub, startRound, startTimer, togglePause, voteWithSuspense } from './game.js';
+import { beginRead, bonusLaugh, defiFound, endRead, endRound, fixAnimals, introRound, judgeBuzz, judgeMenu, laugh, newGame, nextItem, checkMenusTogether, nextMenuQuestion, nextMenuTeam, playMenusTogether, toggleMenuAnswer, validateMenuTeam, nextPerformer, nobody, onAction, openVote, revealWithSuspense, startGame, startMenuJudge, startPub, startRound, startTimer, togglePause, voteWithSuspense } from './game.js';
 import { showPresenter } from './presenter.js';
 import { openMenu, render, renderTop } from './render.js';
 import { $, S, SAVE_KEY, activeTeams, addScore, freshState, rt, saved, setState, store } from './state.js';
@@ -109,6 +109,17 @@ export function doAct(act, d, fromRemote) {
       return nextMenuQuestion();
     case 'menu-next-team':
       return nextMenuTeam();
+    // menus « tous en même temps »
+    case 'menus-go':
+      return R?.together && R.step === 'pick-all' ? playMenusTogether() : undefined;
+    case 'menus-check':
+      return R?.together && R.step === 'play-all' ? checkMenusTogether() : undefined;
+    case 'menu-toggle':
+      return R?.together ? toggleMenuAnswer(Number(d.v)) : undefined;
+    case 'menu-validate':
+      return R?.together && R.step === 'check-all' ? validateMenuTeam() : undefined;
+    case 'next-round-menus':
+      return R?.together && R.step === 'summary-all' ? endRound() : undefined;
     // pubs et défis
     case 'pub-prep':
       return startTimer('prep', 30);
@@ -120,6 +131,10 @@ export function doAct(act, d, fromRemote) {
       return startTimer('run', R.defiSeconds);
     case 'end-perf':
       return openVote();
+    case 'defi-found':
+      return R?.type === 'defis' && (R.step === 'run' || R.step === 'guess') ? defiFound(d.v) : undefined;
+    case 'defi-nobody':
+      return R?.type === 'defis' && (R.step === 'run' || R.step === 'guess') ? defiFound(null) : undefined;
     case 'close-vote':
       return voteWithSuspense();
     case 'force-ok':
@@ -206,6 +221,7 @@ document.addEventListener('change', (e) => {
   if (el.dataset.set === 'buzzDuringRead') S.settings.buzzDuringRead = el.checked;
   if (el.dataset.set === 'answerTimer') S.settings.answerTimer = Number(el.value);
   if (el.dataset.set === 'wrongAnswer') S.settings.wrongAnswer = el.value;
+  if (el.dataset.set === 'menusTogether') S.settings.menusTogether = el.checked;
   if (el.dataset.set === 'suspense') S.settings.suspense = el.checked;
   if (el.dataset.set === 'catchup') S.settings.catchup = el.checked;
   if (el.dataset.set === 'presenter') S.settings.presenter = el.checked;

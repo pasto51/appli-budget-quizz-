@@ -64,6 +64,7 @@ export const ROUNDS = {
     title: 'Les Menus',
     subtitle: 'Un thème, trois questions',
     rules: 'L’équipe la moins bien classée choisit d’abord son menu. {n} questions : +1 par bonne réponse, +1 bonus si tout est juste.',
+    rulesTogether: 'Toutes les équipes jouent en même temps : chacune choisit son menu et écrit ses {n} réponses sur son téléphone, puis on corrige à l’écran. +1 par bonne réponse, +1 bonus si tout est juste.',
   },
   pubs: {
     title: 'Fausses pubs',
@@ -149,67 +150,69 @@ export const BURGERS = BURGER_BANK.map(([q, a]) => ({ q, a }));
 
 // ---------- Défis ----------
 // secret : 'device' (un seul téléphone), 'team' (toute l'équipe), null (affiché à l'écran)
-// vote : question posée aux autres équipes, « Oui » = défi réussi
+// guess : défi « à faire deviner » : les AUTRES équipes devinent à voix haute ;
+//         la première qui trouve marque 1 point, l'équipe qui fait deviner aussi
+// vote : sinon, question posée aux autres équipes, « Oui » = défi réussi
 // make(pick) : pick(nom, liste) tire un élément en évitant les répétitions
 
 export const DEFIS = [
   {
     id: 'mime', title: 'Mime', seconds: 45, secret: 'device',
-    rules: 'Un joueur mime le titre de film ou de série affiché sur son téléphone. Son équipe a 45 secondes pour deviner.',
+    guess: true,
+    rules: 'Un joueur de l’équipe mime, sans parler, le titre de film ou de série affiché sur son téléphone. Ce sont les AUTRES équipes qui devinent, à voix haute : la première qui trouve gagne 1 point, et l’équipe qui mime aussi.',
     make: (pick) => { const t = pick('mime', MIME_TITLES); return { secret: { label: 'À mimer', text: t }, reveal: t }; },
-    vote: 'Leur équipe a-t-elle trouvé le titre ?',
   },
   {
     id: 'dessin', title: 'Dessin à l’aveugle', seconds: 60, secret: 'device',
-    rules: 'Un joueur dessine les yeux fermés l’objet affiché sur son téléphone. Son équipe devine. (Papier et crayon.)',
+    guess: true,
+    rules: 'Un joueur de l’équipe dessine les yeux fermés (papier et crayon), sans parler, l’objet affiché sur son téléphone. Ce sont les AUTRES équipes qui devinent, à voix haute : la première qui trouve gagne 1 point, et l’équipe qui dessine aussi.',
     make: (pick) => { const t = pick('dessin', DRAW_OBJECTS); return { secret: { label: 'À dessiner les yeux fermés', text: t }, reveal: t }; },
-    vote: 'Leur équipe a-t-elle trouvé l’objet ?',
   },
   {
     id: 'cri', title: 'Cri d’animal', seconds: 30, secret: 'device',
-    rules: 'Un joueur imite l’animal affiché sur son téléphone. Les autres équipes doivent le reconnaître.',
+    guess: true,
+    rules: 'Un joueur de l’équipe imite l’animal affiché sur son téléphone (bruit et gestes, sans dire son nom). Ce sont les AUTRES équipes qui devinent, à voix haute : la première qui trouve gagne 1 point, et l’équipe qui imite aussi.',
     make: (pick) => { const a = pick('cri', ANIMALS_TO_MIMIC); return { secret: { label: 'Animal à imiter', text: a }, reveal: a }; },
-    vote: 'Avez-vous reconnu l’animal ?',
   },
   {
     id: 'chanson', title: 'Chanter sur un air connu', seconds: 30, secret: null,
-    rules: 'Chantez la phrase imposée sur l’air indiqué.',
+    rules: 'Un joueur de l’équipe chante la phrase affichée sur l’air indiqué. Ensuite, les autres équipes votent.',
     make: (pick) => { const s = pick('chanson', SING_LINES); return { show: `« ${s.line} »\nsur l’air de ${s.air}` }; },
     vote: 'Ont-ils bien chanté la phrase sur le bon air ?',
   },
   {
     id: 'virelangue', title: 'Virelangue', seconds: 25, secret: null,
-    rules: 'Un joueur dit trois fois de suite la phrase sans se tromper.',
+    rules: 'Un joueur de l’équipe dit trois fois de suite la phrase affichée, sans se tromper. Ensuite, les autres équipes votent.',
     make: (pick) => ({ show: `« ${pick('virelangue', VIRELANGUES)} »\n×3 sans se tromper` }),
     vote: 'Trois fois sans se tromper ?',
   },
   {
     id: 'statue', title: 'Statue', seconds: 10, secret: 'team',
-    rules: 'Toute l’équipe a 10 secondes pour former une statue qui illustre le mot affiché sur ses téléphones. Les autres devinent.',
+    guess: true,
+    rules: 'Toute l’équipe a 10 secondes pour former, sans parler, une statue qui illustre le mot affiché sur ses téléphones. Ce sont les AUTRES équipes qui devinent, à voix haute : la première qui trouve gagne 1 point, et l’équipe statue aussi.',
     make: (pick) => { const w = pick('statue', STATUE_WORDS); return { secret: { label: 'Votre statue', text: w }, reveal: w }; },
-    vote: 'Avez-vous deviné le mot ?',
   },
   {
     id: 'jingle', title: 'Jingle', seconds: 40, secret: null,
-    rules: 'Inventez un jingle de 10 secondes pour ce produit (30 secondes de préparation comprises).',
+    rules: 'L’équipe invente puis chante un jingle de 10 secondes pour le produit affiché (30 secondes de préparation comprises). Ensuite, les autres équipes votent.',
     make: (pick) => ({ show: pick('jingle', PRODUCTS) }),
     vote: 'Ce jingle mérite-t-il de passer à la radio ?',
   },
   {
     id: 'mots', title: 'Le plus de mots', seconds: 20, secret: null,
-    rules: 'Citez en 20 secondes le plus de mots de la catégorie. Le minimum est affiché.',
+    rules: 'Un joueur de l’équipe cite le plus de mots possible de la catégorie affichée, en 20 secondes. Les autres équipes comptent, puis votent : le minimum est-il atteint ?',
     make: (pick) => { const c = pick('mots', WORD_CATEGORIES); return { show: `Citez ${c.cat}\nMinimum : ${c.min} mots`, min: c.min }; },
     vote: 'Ont-ils atteint le minimum ?',
   },
   {
     id: 'rire', title: 'Faire rire', seconds: 30, secret: null,
-    rules: 'Faites rire un joueur d’une équipe adverse, sans le toucher et sans parler.',
+    rules: 'L’équipe doit faire rire un joueur des équipes adverses, sans le toucher et sans parler. Ensuite, les autres équipes votent : quelqu’un a-t-il ri ?',
     make: () => ({ show: 'Sans toucher, sans parler : faites craquer un adversaire !' }),
     vote: 'L’un de vous a-t-il ri ?',
   },
   {
     id: 'interview', title: 'Interview', seconds: 30, secret: null,
-    rules: 'Un joueur interviewe un coéquipier, qui ne doit répondre que « Peut-être » pendant 30 secondes.',
+    rules: 'Un joueur de l’équipe interviewe un coéquipier, qui ne doit répondre que « Peut-être » pendant 30 secondes. Ensuite, les autres équipes votent.',
     make: () => ({ show: 'Seule réponse autorisée : « Peut-être »' }),
     vote: 'A-t-il tenu sans dire autre chose que « Peut-être » ?',
   },

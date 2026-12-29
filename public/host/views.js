@@ -5,6 +5,7 @@
 //   { screen: 'choice', qid, prompt, options, chosen } choix (Sel/Poivre, menu, vote)
 
 import * as C from '../shared/content.js';
+import { menuQid } from './game.js';
 import { S, menuQs, rankOf, roundRules, roundType, teamById } from './state.js';
 
 export function viewFor(teamId) {
@@ -50,6 +51,7 @@ export function viewFor(teamId) {
       break;
 
     case 'menus': {
+      if (R.together) return menusTogetherView(R, teamId);
       const active = R.order[R.ti];
       const activeName = teamById(active).name;
       if (R.step === 'pick') {
@@ -93,8 +95,32 @@ export function viewFor(teamId) {
         return { screen: 'wait', title: `Pub de ${activeName}`, text: R.product, deadline: R.deadline || undefined };
       }
       const title = teamId === active ? `Défi : ${R.defiTitle}` : `${activeName} : ${R.defiTitle}`;
+      if (R.defi.guess && R.step !== 'draw') {
+        const text = teamId === active ? 'Faites deviner aux autres équipes, sans parler !' : 'À vous de deviner ! Criez la réponse : la première équipe qui trouve marque 1 point.';
+        return { screen: 'wait', title, text, deadline: R.deadline || undefined };
+      }
       return { screen: 'wait', title, text: R.show || R.defiRules, deadline: R.deadline || undefined };
     }
   }
   return { screen: 'wait', title: 'Regardez l’écran' };
+}
+
+// Menus « tous en même temps » : chaque téléphone suit son propre menu
+//   { screen: 'text', qid, title, prompt, placeholder }   réponse écrite
+function menusTogetherView(R, teamId) {
+  if (R.step === 'pick-all') {
+    if (R.picks[teamId] != null) return { screen: 'wait', title: `Menu « ${C.MENUS[R.picks[teamId]].theme} »`, text: 'On attend que les autres équipes choisissent…' };
+    return { screen: 'choice', qid: R.qid, prompt: 'Choisissez votre menu', chosen: null, options: R.offers[teamId].map((i) => ({ value: String(i), label: C.MENUS[i].theme, bg: '#ffb703', ink: '#2b1d00' })) };
+  }
+  const menu = C.MENUS[R.picks[teamId]];
+  if (R.step === 'play-all') {
+    const k = R.answers[teamId].length;
+    if (k >= menuQs()) return { screen: 'wait', title: 'Menu terminé ✔', text: 'On attend les autres équipes, puis on corrige à l’écran.' };
+    return { screen: 'text', qid: menuQid(R, teamId), title: `${menu.theme} · question ${k + 1}/${menuQs()}`, prompt: menu.qs[k].q, placeholder: 'Votre réponse' };
+  }
+  if (R.step === 'check-all') {
+    const mine = R.order[R.ti] === teamId;
+    return { screen: 'wait', title: mine ? 'Votre menu est corrigé à l’écran !' : R.gains[teamId] != null ? `Votre menu : +${R.gains[teamId]}` : 'Correction à l’écran…', text: mine ? menu.theme : '' };
+  }
+  return { screen: 'wait', title: `Votre menu : +${R.gains[teamId] ?? 0}`, text: 'Regardez l’écran' };
 }

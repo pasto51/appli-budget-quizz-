@@ -70,6 +70,7 @@ export function renderSetup() {
             <select data-set="wrongAnswer">
               ${Object.entries(C.WRONG_ANSWER).map(([k, w]) => `<option value="${k}" ${st.wrongAnswer === k ? 'selected' : ''}>${w.label}</option>`).join('')}
             </select></label>
+          <label class="chk"><input type="checkbox" data-set="menusTogether" ${st.menusTogether ? 'checked' : ''} ${S.mode === 'local' ? 'disabled' : ''}> Menus : toutes les équipes jouent en même temps (chacune écrit ses réponses sur son téléphone, on corrige ensuite à l’écran)${S.mode === 'local' ? ' — avec les téléphones seulement' : ''}</label>
           <label>Chrono pour répondre après un buzz (à la fin, c’est l’animateur qui tranche)
             <select data-set="answerTimer">
               ${[[0, 'Sans chrono'], [5, '5 secondes'], [10, '10 secondes'], [15, '15 secondes'], [20, '20 secondes']].map(([v, l]) => `<option value="${v}" ${st.answerTimer === v ? 'selected' : ''}>${l}</option>`).join('')}

@@ -17,6 +17,7 @@ function presenterSecret() {
   if (R.type === 'pubs') return { label: 'Produits', text: R.order.map((id, i) => `${teamById(id).name} : ${R.products[i]}`).join('\n') };
   if (R.type === 'defis') return R.revealText ? { label: 'À faire deviner', text: R.revealText } : null;
   if (R.type === 'menus' && R.step === 'pick') return null;
+  if (R.together) return R.step === 'check-all' ? { label: 'Réponses attendues', text: C.MENUS[R.picks[R.order[R.ti]]].qs.slice(0, menuQs()).map((q) => q.a).join('\n') } : null;
   if (R.item && R.item.a) return { label: 'Réponse', text: R.item.a };
   return null;
 }
@@ -41,7 +42,7 @@ function pointsAtStake() {
     case 'pubs':
       return R.step === 'brief' || R.step === 'prep' ? null : activeTeams().length === 2 ? '+2 si convaincus · +1 fou rire possible' : '+2 si majorité convaincue · +1 si égalité';
     case 'defis':
-      return '+2 si réussi';
+      return R.defi?.guess ? '+1 pour l’équipe qui trouve · +1 pour celle qui fait deviner' : '+2 si réussi';
   }
   return null;
 }
@@ -49,7 +50,7 @@ function pointsAtStake() {
 export function remoteState() {
   const R = S.R;
   const type = roundType();
-  const buttons = [...document.querySelectorAll('#controls [data-act], #stage [data-act="menu-pick"]')].map((b) => ({
+  const buttons = [...document.querySelectorAll('#controls [data-act], #stage [data-act="menu-pick"], #stage [data-act="menu-toggle"]')].map((b) => ({
     act: b.dataset.act,
     label: b.textContent.trim().replace(/\s+/g, ' '),
     kind: ['btn-primary', 'btn-good', 'btn-bad'].find((c) => b.classList.contains(c)) || 'btn-ghost',
@@ -62,13 +63,14 @@ export function remoteState() {
   else if (S.phase === 'podium') headline = `🏆 ${ranking()[0].name} gagne !`;
   else if (R) {
     if (R.step === 'twist') headline = '';
+    else if (R.together) headline = R.step === 'check-all' ? `Correction : menu de ${teamById(R.order[R.ti]).name}` : 'Les Menus : toutes les équipes en même temps';
     else if (R.item) headline = R.type === 'addition' ? R.item.words.join(' + ') : R.item.q;
     else if (R.type === 'menus' && R.step === 'pick') headline = `${teamById(R.order[R.ti]).name} choisit son menu`;
     else if (R.type === 'pubs') headline = R.step === 'brief' || R.step === 'prep' ? 'Fausses pubs : concertation' : `Pub de ${teamById(R.order[R.ti]).name} : ${R.product}`;
     else if (R.type === 'defis') headline = `${teamById(R.order[R.ti]).name} : ${R.defiTitle}`;
   }
   let progress = '';
-  if (S.phase === 'play' && R) progress = R.items ? `Question ${Math.min(R.qi + 1, R.items.length)}/${R.items.length}` : R.order && !(R.type === 'pubs' && (R.step === 'brief' || R.step === 'prep')) ? `Équipe ${R.ti + 1}/${R.order.length}` : '';
+  if (S.phase === 'play' && R && !R.together) progress = R.items ? `Question ${Math.min(R.qi + 1, R.items.length)}/${R.items.length}` : R.order && !(R.type === 'pubs' && (R.step === 'brief' || R.step === 'prep')) ? `Équipe ${R.ti + 1}/${R.order.length}` : '';
   const buzzed = R && R.winner && (R.step === 'answer' || R.step === 'reveal') ? teamById(R.winner).name : null;
   return {
     phase: S.phase,

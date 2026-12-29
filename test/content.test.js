@@ -67,7 +67,8 @@ test('chaque durée de partie a assez de contenu pour une partie', () => {
 test('défis : chaque défi produit son contenu', () => {
   const first = (name, list) => list[0];
   for (const d of C.DEFIS) {
-    assert.ok(nonEmpty(d.title) && nonEmpty(d.rules) && nonEmpty(d.vote) && d.seconds > 0, d.id);
+    assert.ok(nonEmpty(d.title) && nonEmpty(d.rules) && d.seconds > 0, d.id);
+    assert.ok(d.guess ? d.secret && !d.vote : nonEmpty(d.vote), `${d.id} : à faire deviner (carte secrète) ou vote`);
     const made = d.make(first);
     assert.ok(made.show || made.secret, `${d.id} : rien à afficher`);
     if (d.secret) assert.ok(made.secret && nonEmpty(made.secret.text), `${d.id} : carte secrète vide`);

@@ -120,8 +120,9 @@ ignorée), `deadline` (fin du chrono en ms), `twist` (règle bizarre en cours).
 | Nuggets, L'Addition, Burger | `twist`? → `read` → `open` (buzzers) → `answer` (Juste/Fausse) → `reveal`. Mauvaise réponse avec « main qui passe » (ou Burger) : retour à `open` sans l'équipe fautive. |
 | Sel ou Poivre | `twist`? → `read` → `choose` (choix secrets, chrono 15 s) → `suspense`? → `reveal` |
 | Menus | par équipe : `pick` (thème) → pour chaque question : `twist`? → `judge` → `reveal` ; puis `summary` (bonus) |
+| Menus « tous en même temps » (`R.together`, réglage `menusTogether`, téléphones seulement) | `pick-all` (chaque équipe choisit sur son téléphone) → `play-all` (réponses écrites, vue `text`, qid `${R.qid}:${n° de question}`) → `check-all` (une équipe à la fois, réponses proches cochées d'avance par `matches()`) → `summary-all` |
 | Fausses pubs | `brief` (produits envoyés en secret) → `prep` (concertation commune) → par équipe : `ready` → `show` → `vote` → `suspense`? → `result` |
-| Défis | par équipe : `draw` → `run` (chrono) → `vote` → `suspense`? → `result` |
+| Défis | par équipe : `draw` → `run` (chrono) → `vote` → `suspense`? → `result`. Défis « à faire deviner » (`guess` : mime, dessin, cri, statue) : `draw` → `run` → `guess` (chrono fini) → `result` ; l'écran clique l'équipe qui a trouvé (+1 pour elle, +1 pour celle qui fait deviner) |
 
 `suspense` n'existe que si le réglage « Suspense » est activé. Le chrono de
 réponse (`answer`, `judge`) ne décide rien à la fin : il affiche « Temps

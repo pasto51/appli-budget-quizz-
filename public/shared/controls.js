@@ -33,6 +33,9 @@ export function renderControls(el, p) {
   const { team, view, buzz, compact } = p;
   const teams = p.teams || [];
   let html = '';
+  // réponse en cours de frappe : on la garde si l'écran se redessine sur la même question
+  const typing = el.querySelector('.answer-form');
+  const draft = typing && view?.screen === 'text' && typing.dataset.qid === view.qid ? typing.querySelector('input').value : '';
 
   if (view && view.banner) html += `<div class="ctl-banner">${esc(view.banner)}</div>`;
 
@@ -47,6 +50,12 @@ export function renderControls(el, p) {
     </button>
     <div class="ctl-sub">${esc(winnerTeam ? `${winnerTeam.name} a été plus rapide` : sub)}</div>
     ${view.deadline ? `<div class="ctl-timer" data-deadline="${view.deadline}"></div>` : ''}`;
+  } else if (view.screen === 'text') {
+    html += `${view.title ? `<div class="ctl-sub">${esc(view.title)}</div>` : ''}<div class="ctl-prompt">${esc(view.prompt || '')}</div>
+      <form class="answer-form" data-qid="${esc(view.qid)}">
+        <input type="text" maxlength="80" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="${esc(view.placeholder || 'Votre réponse')}" value="${esc(draft)}" aria-label="Votre réponse">
+        <button class="btn btn-primary btn-big" type="submit">Valider</button>
+      </form>`;
   } else if (view.screen === 'choice') {
     const chosen = view.chosen;
     html += `<div class="ctl-prompt">${esc(view.prompt || '')}</div>`;
@@ -83,6 +92,17 @@ export function renderControls(el, p) {
     };
     b.addEventListener('pointerdown', fire, { once: true });
     b.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && fire(e));
+  }
+  const form = el.querySelector('.answer-form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input');
+      if (!input.value.trim() && !confirm('Envoyer sans réponse ?')) return;
+      form.querySelectorAll('input, button').forEach((x) => (x.disabled = true));
+      p.onAction(form.dataset.qid, input.value.trim());
+    });
+    if (!compact) setTimeout(() => form.querySelector('input:not([disabled])')?.focus(), 50);
   }
   el.querySelectorAll('.choice:not([disabled])').forEach((btn) =>
     btn.addEventListener('click', () => {

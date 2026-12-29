@@ -8,7 +8,7 @@ import { play } from '../shared/sounds.js';
 import { prefetch, stopVoice, voiceEnabled } from '../shared/voice.js';
 import { BAD, GOOD, LINES, pickOne } from '../shared/voicelines.js';
 import { markSeen, orderFresh, pickDefi, pickFresh } from './memory.js';
-import { S, activeTeams, addScore, freshState, lastTeams, len, menuQs, mult, newQid, ranking, roundType, rt, setState, shuffle, teamById, wrongCosts, wrongPasses, wrongRule } from './state.js';
+import { S, activeTeams, addScore, freshState, lastTeams, len, menuQs, menusTogether, mult, newQid, ranking, roundType, rt, setState, shuffle, teamById, wrongCosts, wrongPasses, wrongRule } from './state.js';
 import { clearSecrets, connect, giveSecret, hostSend, sync } from './transport.js';
 import { answerParts, applyVoiceConfig, questionText, say, twistParts } from './voice.js';
 
@@ -57,6 +57,7 @@ export function startRound() {
       S.R = { type, items: pickFresh('selpoivre', C.SEL_POIVRE, len().selpoivre), qi: 0 };
       break;
     case 'menus': {
+      if (menusTogether()) return startMenusTogether();
       // la moins bien classée commence ; égalité tirée au sort
       const byScore = shuffle(activeTeams()).sort((a, b) => a.score - b.score).map((t) => t.id);
       S.R = { type, order: byScore, ti: 0, usedThemes: [], nq: len().menuQs };
@@ -312,6 +313,7 @@ export function nextItem() {
 
 export function onAction(teamId, qid, value) {
   const R = S.R;
+  if (R?.together) return onMenusTogetherAction(teamId, qid, value);
   if (!R || qid !== R.qid) return;
   if (R.type === 'selpoivre' && R.step === 'choose' && !R.choices[teamId] && (value === 'sel' || value === 'poivre')) {
     R.choices[teamId] = value;
@@ -431,11 +433,125 @@ export function nextMenuTeam() {
   else startMenuTeam();
 }
 
+// ---------- Menus « tous en même temps » (réglage menusTogether, mode téléphones) ----------
+// Étapes : pick-all (chaque équipe choisit son menu sur son téléphone) →
+// play-all (chaque équipe écrit ses réponses, à son rythme) → check-all (on
+// corrige à l'écran, une équipe après l'autre : R.ti) → summary-all (bilan).
+// Les réponses arrivent comme des actions de téléphone, qid = `${R.qid}:${n° de question}`.
+
+function startMenusTogether() {
+  const order = activeTeams().map((t) => t.id);
+  // 3 thèmes différents par équipe, jamais joués d'abord
+  const pool = orderFresh('menus', C.MENUS);
+  const offers = {};
+  order.forEach((id, i) => (offers[id] = [0, 1, 2].map((k) => pool[(i * 3 + k) % pool.length])));
+  S.R = { type: 'menus', together: true, order, ti: 0, nq: len().menuQs, step: 'pick-all', qid: newQid(), offers, picks: {}, answers: {}, ok: {}, gains: {} };
+  say([LINES.menuPick]);
+  sync();
+}
+
+export const menuQid = (R, teamId) => `${R.qid}:${(R.answers[teamId] || []).length}`;
+
+function onMenusTogetherAction(teamId, qid, value) {
+  const R = S.R;
+  if (!R.order.includes(teamId)) return;
+  if (R.step === 'pick-all' && qid === R.qid && R.picks[teamId] == null && R.offers[teamId].includes(Number(value))) {
+    R.picks[teamId] = Number(value);
+    play('pop');
+    if (R.order.every((id) => R.picks[id] != null)) return playMenusTogether();
+    return sync();
+  }
+  if (R.step === 'play-all' && qid === menuQid(R, teamId) && R.answers[teamId].length < menuQs()) {
+    R.answers[teamId].push(String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 80));
+    play('pop');
+    if (R.order.every((id) => R.answers[id].length >= menuQs())) return checkMenusTogether();
+    sync();
+  }
+}
+
+// les retardataires reçoivent leur premier thème proposé
+export function playMenusTogether() {
+  const R = S.R;
+  for (const id of R.order) {
+    if (R.picks[id] == null) R.picks[id] = R.offers[id][0];
+    R.answers[id] = [];
+  }
+  markSeen('menus', Object.values(R.picks).map((i) => C.MENUS[i]));
+  R.step = 'play-all';
+  R.qid = newQid();
+  play('round');
+  sync();
+}
+
+// correction : les réponses proches de la bonne sont cochées d'avance, l'écran peut changer
+export function checkMenusTogether() {
+  const R = S.R;
+  for (const id of R.order) {
+    const qs = C.MENUS[R.picks[id]].qs;
+    R.ok[id] = [...Array(menuQs()).keys()].map((k) => matches(R.answers[id][k] || '', qs[k].a));
+  }
+  R.step = 'check-all';
+  R.ti = 0;
+  R.qid = newQid();
+  play('reveal');
+  sync();
+}
+
+export function toggleMenuAnswer(k) {
+  const R = S.R;
+  const id = R.order[R.ti];
+  if (R.step !== 'check-all' || !(k >= 0 && k < menuQs())) return;
+  R.ok[id][k] = !R.ok[id][k];
+  sync();
+}
+
+// valide la correction de l'équipe affichée, puis passe à la suivante
+export function validateMenuTeam() {
+  const R = S.R;
+  const id = R.order[R.ti];
+  const good = R.ok[id].filter(Boolean).length;
+  let gain = good ? addScore(id, good) : 0;
+  if (good === menuQs()) gain += addScore(id, 1);
+  R.gains[id] = gain;
+  play(good ? (good === menuQs() ? 'fanfare' : 'good') : 'bad');
+  R.ti++;
+  if (R.ti >= R.order.length) R.step = 'summary-all';
+  sync();
+}
+
+// réponse écrite ≈ bonne réponse ? (accents, majuscules, articles et petites fautes ignorés)
+export function matches(given, expected) {
+  const norm = (s) =>
+    String(s)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 ]+/g, ' ')
+      .replace(/\b(le|la|les|l|un|une|des|du|de|d|the)\b/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const g = norm(given);
+  const e = norm(expected);
+  if (!g || !e) return false;
+  if (g === e) return true;
+  if (g.length >= 4 && (e.includes(g) || g.includes(e))) return true;
+  return e.length >= 5 && distance(g, e) <= (e.length >= 9 ? 2 : 1);
+}
+
+function distance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
 // toutes les équipes votent, sauf celle qui joue (même celles qui ne passent pas cette manche)
 // ---------- Fausses pubs et Défis ----------
 // Pubs : brief (produits envoyés en secret) → prep (concertation commune) →
 //        pour chaque équipe : ready → show (45 s) → vote → [suspense] → result.
-// Défis : pour chaque équipe : draw → run (chrono) → vote → [suspense] → result.
+// Défis : pour chaque équipe : draw → run (chrono) → vote → [suspense] → result ;
+//         défis « à faire deviner » (guess) : draw → run → guess (chrono fini) → result,
+//         l'écran indique quelle équipe a trouvé (defiFound).
 
 export function voters() {
   return activeTeams().map((t) => t.id).filter((id) => id !== S.R.order[S.R.ti]);
@@ -468,7 +584,8 @@ function startDefi() {
   // plus d'équipes que de défis : on reprend un défi au hasard, avec un contenu différent
   const d = C.DEFIS.find((x) => x.id === R.defis[R.ti]) || C.DEFIS[Math.floor(Math.random() * C.DEFIS.length)];
   const made = d.make(pickDefi);
-  R.defi = { id: d.id, secret: d.secret };
+  R.defi = { id: d.id, secret: d.secret, guess: !!d.guess };
+  R.finder = null;
   R.defiTitle = d.title;
   R.defiRules = d.rules;
   R.defiVote = d.vote;
@@ -535,7 +652,11 @@ function onTimeout() {
     return;
   }
   if (R.type === 'pubs' && R.step === 'prep') return startPub();
-  else if ((R.type === 'pubs' && R.step === 'show') || (R.type === 'defis' && R.step === 'run')) return openVote();
+  if (R.type === 'defis' && R.step === 'run' && R.defi.guess) {
+    R.step = 'guess'; // les autres équipes peuvent encore donner leur réponse
+    return sync();
+  }
+  if ((R.type === 'pubs' && R.step === 'show') || (R.type === 'defis' && R.step === 'run')) return openVote();
   sync();
 }
 
@@ -568,6 +689,28 @@ function closeVote(forced) {
   R.step = 'result';
   if (R.type === 'defis') clearSecrets();
   play(R.points ? 'good' : 'bad');
+  sync();
+}
+
+// défi « à faire deviner » : finder = l'équipe qui a trouvé (null : personne).
+// +1 pour elle, +1 pour l'équipe qui a fait deviner.
+export function defiFound(finder) {
+  const R = S.R;
+  const team = R.order[R.ti];
+  if (finder && (finder === team || !teamById(finder))) return;
+  R.deadline = 0;
+  R.finder = finder;
+  if (finder) {
+    addScore(finder, 1);
+    R.points = addScore(team, 1);
+    R.resultText = `${teamById(finder).name} a trouvé « ${R.revealText} » : +1 pour elle, +1 pour ${teamById(team).name}`;
+  } else {
+    R.points = 0;
+    R.resultText = `Personne n’a trouvé. C’était « ${R.revealText} »`;
+  }
+  R.step = 'result';
+  clearSecrets();
+  play(finder ? 'good' : 'bad');
   sync();
 }
 

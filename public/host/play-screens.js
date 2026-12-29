@@ -127,6 +127,7 @@ function renderSelPoivre(R) {
 }
 
 function renderMenus(R) {
+  if (R.together) return renderMenusTogether(R);
   const t = teamById(R.order[R.ti]);
   const head = `<div class="perf-team" style="--team:${t.color};--ink:${t.ink}">${animalOf(t).emoji} ${esc(t.name)}</div>`;
   if (R.step === 'pick') {
@@ -188,7 +189,12 @@ function renderPerform(R) {
     if (R.show) body += `<div class="defi-show">${esc(R.show).replace(/\n/g, '<br>')}</div>`;
     else if (R.defi.secret && R.step !== 'vote' && R.step !== 'result') body += `<div class="status">🤫 ${R.defi.secret === 'team' ? 'Le mot est sur les téléphones de l’équipe' : 'Un joueur a reçu une carte secrète sur son téléphone'}${S.mode === 'local' ? ' (ici : panneau de l’équipe, en bas)' : ''}</div>`;
     if (R.step === 'draw') controls = btn('defi-run', `Top chrono (${R.defiSeconds} s)`, 'btn-primary btn-big');
-    if (R.step === 'run') controls = btn('end-perf', 'Terminé', 'btn-ghost');
+    if (R.defi.guess && (R.step === 'run' || R.step === 'guess')) {
+      // les AUTRES équipes devinent à voix haute ; on clique celle qui a trouvé en premier
+      if (R.step === 'guess') body += `<div class="status">⏱ Temps écoulé : dernière chance de deviner !</div>`;
+      else body += `<div class="status status-open">🗣 Les autres équipes devinent !</div>`;
+      controls = `<span class="ctl-label">Trouvé par…</span> ${voters().map((id) => { const o = teamById(id); return btn('defi-found', `${animalOf(o).emoji} ${esc(o.name)}`, 'btn-good', `data-v="${o.id}"`); }).join(' ')} ${btn('defi-nobody', 'Personne', 'btn-ghost')}`;
+    } else if (R.step === 'run') controls = btn('end-perf', 'Terminé', 'btn-ghost');
   }
   if (R.step === 'vote') {
     const v = voters();
@@ -203,4 +209,49 @@ function renderPerform(R) {
     controls = (R.type === 'pubs' && activeTeams().length === 2 ? btn('bonus-laugh', '😂 +1 fou rire', 'btn-ghost', R.bonus ? 'disabled' : '') + ' ' : '') + btn('next-perf', R.ti + 1 >= R.order.length ? 'Fin de la manche' : 'Équipe suivante', 'btn-primary btn-big');
   }
   stage(`<div class="hero-row">${head}${timer}</div>${body}`, controls);
+}
+
+// Menus « tous en même temps » (réglage menusTogether)
+function renderMenusTogether(R) {
+  const n = menuQs();
+  const chip = (id, label, done) => { const o = teamById(id); return `<span class="lock ${done ? 'done' : ''}" style="--team:${o.color};--ink:${o.ink}">${animalOf(o).emoji} ${esc(o.name)} ${label}</span>`; };
+  if (R.step === 'pick-all') {
+    return stage(
+      `<div class="menu-theme">Les Menus</div><div class="question">Chaque équipe choisit son menu sur son téléphone</div>
+      <div class="locks">${R.order.map((id) => chip(id, R.picks[id] != null ? '✔' : '…', R.picks[id] != null)).join('')}</div>`,
+      btn('menus-go', 'Commencer (thème tiré au sort pour les retardataires)', 'btn-ghost'),
+    );
+  }
+  if (R.step === 'play-all') {
+    return stage(
+      `<div class="menu-theme">Les Menus</div><div class="question">À vos téléphones : écrivez vos ${n} réponses !</div>
+      <div class="locks">${R.order.map((id) => chip(id, `${C.MENUS[R.picks[id]].theme} · ${R.answers[id].length}/${n}`, R.answers[id].length >= n)).join('')}</div>`,
+      btn('menus-check', 'Arrêter et corriger', 'btn-ghost'),
+    );
+  }
+  if (R.step === 'check-all') {
+    const id = R.order[R.ti];
+    const t = teamById(id);
+    const menu = C.MENUS[R.picks[id]];
+    const good = R.ok[id].filter(Boolean).length;
+    const rows = menu.qs
+      .slice(0, n)
+      .map((q, k) => {
+        const given = R.answers[id][k];
+        return `<div class="mc-row ${R.ok[id][k] ? 'ok' : 'ko'}"><div class="mc-q">${esc(q.q)}</div>
+          <div class="mc-a"><span class="mc-given">${given ? esc(given) : '<i>pas de réponse</i>'}</span><span class="mc-exp">Réponse : ${esc(q.a)}</span></div>
+          <button class="mc-toggle" data-act="menu-toggle" data-v="${k}" aria-label="Changer : juste ou faux">${R.ok[id][k] ? '✔' : '✘'}</button></div>`;
+      })
+      .join('');
+    return stage(
+      `<div class="perf-team" style="--team:${t.color};--ink:${t.ink}">${animalOf(t).emoji} ${esc(t.name)}</div><div class="menu-theme">Menu « ${esc(menu.theme)} »</div>
+      <div class="mc-rows">${rows}</div><p class="hint">Touchez ✔ / ✘ pour corriger une réponse.</p>`,
+      btn('menu-validate', `Valider : +${good + (good === n ? 1 : 0)}${good === n ? ' (bonus compris)' : ''}`, 'btn-primary btn-big'),
+    );
+  }
+  return stage(
+    `<div class="menu-theme">Les Menus : bilan</div>
+    <div class="locks">${R.order.map((id) => chip(id, `+${R.gains[id] ?? 0}`, true)).join('')}</div>`,
+    btn('next-round-menus', 'Fin de la manche', 'btn-primary btn-big'),
+  );
 }

@@ -506,3 +506,19 @@ body.bz { min-height: 100dvh; }
 .install-card .btn { display: block; margin: 12px auto 0; }
 .install-title { font-family: var(--display); font-size: 1.6rem; color: var(--yellow); text-align: center; }
 .install-ico { display: inline-block; border: 2px solid currentColor; border-radius: 4px; padding: 0 .3em; font-size: .8em; }
+
+/* ---------- réponse écrite (Menus « tous en même temps ») ---------- */
+.answer-form { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 480px; margin: 12px auto 0; }
+.answer-form input { font-size: 1.3rem; padding: 14px 16px; border-radius: 14px; border: 0; box-shadow: inset 0 0 0 3px var(--team, var(--yellow)); background: #fff; color: #222; }
+.panel .answer-form input { font-size: 1rem; padding: 8px 10px; }
+.panel .answer-form .btn { font-size: 1rem; padding: .5em 1em; }
+.mc-rows { display: flex; flex-direction: column; gap: 8px; width: min(900px, 100%); margin: 0 auto; }
+.mc-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; background: var(--card); border-radius: 14px; padding: 10px 14px; box-shadow: inset 0 0 0 3px var(--red); text-align: left; }
+.mc-row.ok { box-shadow: inset 0 0 0 3px var(--green); }
+.mc-q { font-size: clamp(.9rem, 2.2vh, 1.15rem); }
+.mc-a { display: flex; flex-direction: column; gap: 2px; }
+.mc-given { font-family: var(--display); font-size: clamp(1.1rem, 3vh, 1.6rem); color: var(--yellow); }
+.mc-exp { color: var(--muted); font-size: .9rem; }
+.mc-toggle { border: 0; width: 52px; height: 52px; border-radius: 50%; font-size: 1.5rem; font-weight: 800; background: var(--red); color: #fff; }
+.mc-row.ok .mc-toggle { background: var(--green); }
+@media (max-width: 700px) { .mc-row { grid-template-columns: 1fr auto; } .mc-q { grid-column: 1 / -1; } }
